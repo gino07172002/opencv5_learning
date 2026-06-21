@@ -1,0 +1,52 @@
+{
+  "skeleton": {
+    "hash": "poolside",
+    "spine": "4.2.22",
+    "x": 0,
+    "y": 0,
+    "width": 1024,
+    "height": 1536,
+    "images": "./parts/",
+    "audio": ""
+  },
+  "bones": [
+    { "name": "__export_root_yup", "y": 1536, "scaleY": -1 },
+    { "name": "hip", "x": 471, "y": 897, "rotation": -87.913, "length": 247.164, "parent": "__export_root_yup" },
+    { "name": "torso", "parent": "hip", "x": 247.164, "rotation": -84.806, "length": 220.907 },
+    { "name": "head", "parent": "torso", "x": 220.907, "rotation": -84.289, "length": 150.748 },
+    { "name": "hair", "parent": "head", "x": 450, "y": 400, "rotation": 92.291, "length": 250.2 },
+    { "name": "arms_up", "parent": "torso", "x": 510, "y": 460, "rotation": -88.977, "length": 280.045 },
+    { "name": "left_leg", "parent": "hip", "x": 430, "y": 880, "rotation": 102.68, "length": 205 },
+    { "name": "right_leg", "parent": "hip", "x": 450, "y": 950, "rotation": 95.711, "length": 502.494 },
+    { "name": "male_piston", "x": 780, "y": 820, "rotation": 164.745, "length": 228.035, "parent": "__export_root_yup" }
+  ],
+  "slots": [
+    { "name": "girl_hips", "bone": "hip", "attachment": "girl_hips" },
+    { "name": "male_body", "bone": "male_piston", "attachment": "male_body" },
+    { "name": "girl_torso", "bone": "torso", "attachment": "girl_torso" },
+    { "name": "girl_left_leg", "bone": "left_leg", "attachment": "girl_left_leg" },
+    { "name": "girl_right_leg", "bone": "right_leg", "attachment": "girl_right_leg" },
+    { "name": "girl_arms_up", "bone": "arms_up", "attachment": "girl_arms_up" },
+    { "name": "girl_head", "bone": "head", "attachment": "girl_head" },
+    { "name": "girl_hair", "bone": "hair", "attachment": "girl_hair" }
+  ],
+  "ik": [],
+  "transform": [],
+  "path": [],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "girl_hips":      { "girl_hips":      { "x": 41,      "y": -129, "rotation": 0, "width": 1024, "height": 1536 } },
+        "male_body":      { "male_body":      { "x": -268,    "y": -52,  "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_torso":     { "girl_torso":     { "x": 264.836, "y": 768,  "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_left_leg":  { "girl_left_leg":  { "x": 82,      "y": -112, "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_right_leg": { "girl_right_leg": { "x": 62,      "y": -182, "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_arms_up":   { "girl_arms_up":   { "x": 2,       "y": 308,  "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_head":      { "girl_head":      { "x": 291.093, "y": 768,  "rotation": 0, "width": 1024, "height": 1536 } },
+        "girl_hair":      { "girl_hair":      { "x": 62,      "y": 368,  "rotation": 0, "width": 1024, "height": 1536 } }
+      }
+    }
+  ],
+  "animations": {}
+}

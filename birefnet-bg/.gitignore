@@ -1,0 +1,11 @@
+# Model assets (download via tools/download_model.py)
+models/*.onnx
+
+# Generated outputs and local samples (keep docs/ examples tracked)
+outputs/
+samples/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

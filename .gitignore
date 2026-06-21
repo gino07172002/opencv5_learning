@@ -1,0 +1,69 @@
+# Local configuration
+.mcp.json
+.env
+.env.*
+**/.superpowers/
+
+# Python caches / virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Model assets and generated ML caches
+**/models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.npz
+*.engine
+
+# Local datasets, samples, galleries, and outputs
+**/data/
+**/outputs/
+**/samples/
+**/sample/
+**/gallery/
+**/photos/
+**/captures/
+**/qa/
+image_index.npz
+characters.npz
+reference.npz
+
+# Generated/demo media and heavy binary artwork
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.mp4
+*.avi
+*.mov
+*.psd
+*.zip
+
+# Keep documentation text even when docs folders contain generated media.
+!**/docs/
+!**/docs/**/*.md
+!**/README.md
+**/docs/superpowers/
+
+# Godot local/generated files
+**/.godot/
+*.import
+*.uid
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

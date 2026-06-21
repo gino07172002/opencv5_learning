@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_image": "res://assets/character_source.jpg",
+  "source_sha256": "cc4244cc3e19aa1e528a352aba42b16fa391c32ed2a01e3d627645cc302c36db",
+  "facing": "screen_left",
+  "runtime_facing": "screen_left",
+  "normalization_applied": false,
+  "confidence": 1.0,
+  "minimum_confidence": 0.7,
+  "method": "visual_pose_landmarks",
+  "evidence": {
+    "nose_x": 381.412,
+    "shoulder_mid_x": 482.067,
+    "hip_mid_x": 539.667,
+    "nose_relative_to_shoulder_mid": -0.639,
+    "landmark_confidence": 1.0,
+    "reason": "nose profile direction relative to shoulder and torso center",
+    "image_size": [1024, 1536],
+    "detector": "BlazePose Heavy via local MediaPipe"
+  }
+}

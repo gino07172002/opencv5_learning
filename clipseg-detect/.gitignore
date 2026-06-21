@@ -1,0 +1,15 @@
+# Model assets (large; download via tools/download_model.py)
+models/*.onnx
+models/*.json
+models/*.txt
+
+# Generated outputs (keep docs/ example images tracked)
+outputs/
+
+# Sample images are downloaded on demand; class sets are kept in the repo.
+samples/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

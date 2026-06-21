@@ -1,0 +1,271 @@
+{
+  "stage": 1,
+  "asset_mode": "safe_generated_poolside_rhythm",
+  "source": "assets/poolside_redo/source.png",
+  "clean_background": "assets/poolside_redo/clean_background.png",
+  "canvas": [
+    1024,
+    1536
+  ],
+  "part_order": [
+    "partner_body",
+    "dancer_left_leg",
+    "dancer_right_leg",
+    "dancer_hips",
+    "dancer_torso",
+    "dancer_left_arm",
+    "dancer_right_arm",
+    "dancer_head",
+    "dancer_hair"
+  ],
+  "parts": {
+    "partner_body": {
+      "path": "assets/poolside_redo/parts/partner_body.png",
+      "bbox": [
+        512,
+        258,
+        863,
+        1377
+      ],
+      "size": [
+        351,
+        1119
+      ],
+      "center": [
+        687.5,
+        817.5
+      ],
+      "pivot": [
+        690,
+        780
+      ],
+      "offset_from_pivot": [
+        -2.5,
+        37.5
+      ],
+      "alpha_px": 201210,
+      "mask": "assets/poolside_redo/masks/partner_body.png"
+    },
+    "dancer_left_leg": {
+      "path": "assets/poolside_redo/parts/dancer_left_leg.png",
+      "bbox": [
+        330,
+        885,
+        484,
+        1426
+      ],
+      "size": [
+        154,
+        541
+      ],
+      "center": [
+        407.0,
+        1155.5
+      ],
+      "pivot": [
+        448,
+        930
+      ],
+      "offset_from_pivot": [
+        -41.0,
+        225.5
+      ],
+      "alpha_px": 37498,
+      "mask": "assets/poolside_redo/masks/dancer_left_leg.png"
+    },
+    "dancer_right_leg": {
+      "path": "assets/poolside_redo/parts/dancer_right_leg.png",
+      "bbox": [
+        497,
+        885,
+        656,
+        1426
+      ],
+      "size": [
+        159,
+        541
+      ],
+      "center": [
+        576.5,
+        1155.5
+      ],
+      "pivot": [
+        532,
+        930
+      ],
+      "offset_from_pivot": [
+        44.5,
+        225.5
+      ],
+      "alpha_px": 37543,
+      "mask": "assets/poolside_redo/masks/dancer_right_leg.png"
+    },
+    "dancer_hips": {
+      "path": "assets/poolside_redo/parts/dancer_hips.png",
+      "bbox": [
+        393,
+        827,
+        592,
+        1037
+      ],
+      "size": [
+        199,
+        210
+      ],
+      "center": [
+        492.5,
+        932.0
+      ],
+      "pivot": [
+        492,
+        900
+      ],
+      "offset_from_pivot": [
+        0.5,
+        32.0
+      ],
+      "alpha_px": 31760,
+      "mask": "assets/poolside_redo/masks/dancer_hips.png"
+    },
+    "dancer_torso": {
+      "path": "assets/poolside_redo/parts/dancer_torso.png",
+      "bbox": [
+        353,
+        563,
+        631,
+        923
+      ],
+      "size": [
+        278,
+        360
+      ],
+      "center": [
+        492.0,
+        743.0
+      ],
+      "pivot": [
+        492,
+        720
+      ],
+      "offset_from_pivot": [
+        0.0,
+        23.0
+      ],
+      "alpha_px": 67885,
+      "mask": "assets/poolside_redo/masks/dancer_torso.png"
+    },
+    "dancer_left_arm": {
+      "path": "assets/poolside_redo/parts/dancer_left_arm.png",
+      "bbox": [
+        263,
+        573,
+        438,
+        938
+      ],
+      "size": [
+        175,
+        365
+      ],
+      "center": [
+        350.5,
+        755.5
+      ],
+      "pivot": [
+        410,
+        610
+      ],
+      "offset_from_pivot": [
+        -59.5,
+        145.5
+      ],
+      "alpha_px": 20427,
+      "mask": "assets/poolside_redo/masks/dancer_left_arm.png"
+    },
+    "dancer_right_arm": {
+      "path": "assets/poolside_redo/parts/dancer_right_arm.png",
+      "bbox": [
+        538,
+        573,
+        721,
+        938
+      ],
+      "size": [
+        183,
+        365
+      ],
+      "center": [
+        629.5,
+        755.5
+      ],
+      "pivot": [
+        565,
+        610
+      ],
+      "offset_from_pivot": [
+        64.5,
+        145.5
+      ],
+      "alpha_px": 20603,
+      "mask": "assets/poolside_redo/masks/dancer_right_arm.png"
+    },
+    "dancer_head": {
+      "path": "assets/poolside_redo/parts/dancer_head.png",
+      "bbox": [
+        383,
+        314,
+        602,
+        597
+      ],
+      "size": [
+        219,
+        283
+      ],
+      "center": [
+        492.5,
+        455.5
+      ],
+      "pivot": [
+        492,
+        470
+      ],
+      "offset_from_pivot": [
+        0.5,
+        -14.5
+      ],
+      "alpha_px": 43139,
+      "mask": "assets/poolside_redo/masks/dancer_head.png"
+    },
+    "dancer_hair": {
+      "path": "assets/poolside_redo/parts/dancer_hair.png",
+      "bbox": [
+        319,
+        259,
+        677,
+        712
+      ],
+      "size": [
+        358,
+        453
+      ],
+      "center": [
+        498.0,
+        485.5
+      ],
+      "pivot": [
+        492,
+        455
+      ],
+      "offset_from_pivot": [
+        6.0,
+        30.5
+      ],
+      "alpha_px": 95396,
+      "mask": "assets/poolside_redo/masks/dancer_hair.png"
+    }
+  },
+  "notes": [
+    "Generated safe, non-explicit poolside rhythm assets.",
+    "Cropped PNG parts include pivots and offsets for Spine/Godot rigging."
+  ],
+  "qa_contact_sheet": "assets/poolside_redo/qa/stage1_contact_sheet.png"
+}

@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "coordinate_system": {
+    "origin": "screen_top_left",
+    "x_positive": "screen_right",
+    "y_positive": "screen_down",
+    "positive_rotation": "clockwise"
+  },
+  "canonical_facing": "screen_left",
+  "movement_direction": [-1, 0],
+  "normalization_height_pixels": 1300.0,
+  "sides": {
+    "near": {
+      "arm": ["upper_arm_back", "lower_arm_back", "hand_back"],
+      "leg": ["upper_leg_front", "lower_leg_front", "foot_front"]
+    },
+    "far": {
+      "arm": ["upper_arm_front", "lower_arm_front", "hand_front"],
+      "leg": ["upper_leg_back", "lower_leg_back", "foot_back"]
+    }
+  },
+  "joints": {
+    "root": "root",
+    "hips": "hips",
+    "chest": "chest",
+    "head": "head"
+  },
+  "bend_signs": {
+    "near_elbow": 1,
+    "far_elbow": 1,
+    "near_knee": -1,
+    "far_knee": -1
+  },
+  "parts": {
+    "near_arm": ["back_upper_arm", "back_lower_arm", "back_hand"],
+    "far_arm": ["front_upper_arm", "front_lower_arm", "front_hand"],
+    "near_leg": ["front_upper_leg", "front_lower_leg", "front_foot"],
+    "far_leg": ["back_upper_leg", "back_lower_leg", "back_foot"]
+  },
+  "layer_relations": [
+    ["far_upper_arm", "behind", "torso"],
+    ["near_lower_arm", "in_front_of", "torso"],
+    ["near_upper_leg", "behind", "pelvis"],
+    ["near_lower_leg", "in_front_of", "near_upper_leg"]
+  ],
+  "phases": {
+    "walk": ["contact", "down", "passing", "up"],
+    "run": ["contact", "compression", "passing", "push", "flight"]
+  },
+  "tolerances": {
+    "ground_pixels": 4.0,
+    "flight_pixels": 25.0,
+    "segment_length_ratio": 0.03,
+    "closure_normalized": 0.02,
+    "bend_cross_epsilon": 0.0001
+  }
+}

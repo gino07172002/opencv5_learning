@@ -1,0 +1,49 @@
+{
+  "source": "D:/EVS_0032_CG_b.gif",
+  "frames": 29,
+  "loop_ms": 580,
+  "measured": {
+    "base_period_ms": 170.0,
+    "base_hz": 5.88,
+    "stroke_cycles_in_loop": 3.41,
+    "amp_rel": 1.0,
+    "game_base_hz_capped": 2.5,
+    "note": "raw base_hz 5.88 over-counts sub-strokes; game base capped to 2.5hz, ratios kept"
+  },
+  "phases": {
+    "1_insert": {
+      "piston_hz": 0.0,
+      "stroke_amp": 0.0,
+      "ease": "sine_in",
+      "desc": "approach/align, no piston",
+      "enter_at_click_rate": 0.0
+    },
+    "2_thrust": {
+      "piston_hz": 2.5,
+      "stroke_amp": 1.0,
+      "ease": "sine",
+      "desc": "steady reference rhythm",
+      "enter_at_click_rate": 1.0
+    },
+    "3_speedup": {
+      "piston_hz": 4.25,
+      "stroke_amp": 0.75,
+      "ease": "sine",
+      "desc": "faster, shorter stroke",
+      "enter_at_click_rate": 4.0
+    },
+    "4_climax": {
+      "piston_hz": 6.0,
+      "stroke_amp": 0.6,
+      "ease": "sine_then_hold",
+      "desc": "fastest then spasm/hold",
+      "enter_at_click_rate": 7.0
+    }
+  },
+  "interaction": {
+    "click_rate_to_hz": "piston_hz = clamp(click_rate,0,9)/9 * 6.0",
+    "progress_rise_per_sec_at_max": 0.22,
+    "progress_decay_per_sec": 0.12,
+    "climax_gate": "progress>=1.0 AND click_rate>=7 for 1.5s"
+  }
+}

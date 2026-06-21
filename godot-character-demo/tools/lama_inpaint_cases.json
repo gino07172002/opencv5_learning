@@ -1,0 +1,47 @@
+{
+  "source": "assets/character_source.jpg",
+  "cutout": "assets/character_cutout.png",
+  "output": "captures/lama_inpaint",
+  "cases": [
+    {
+      "id": "front_upper_arm",
+      "crop": [330, 330, 485, 655],
+      "hole_ellipse": [408, 398, 34, 25, -8],
+      "sample_ellipse": [405, 430, 24, 36, -8],
+      "extension_ellipse": [408, 398, 38, 29, -8]
+    },
+    {
+      "id": "front_upper_leg",
+      "crop": [405, 520, 645, 1085],
+      "hole_ellipse": [525, 681, 48, 38, -5],
+      "sample_ellipse": [535, 755, 48, 72, -5],
+      "extension_ellipse": [525, 681, 53, 43, -5]
+    },
+    {
+      "id": "front_upper_arm_capsule",
+      "crop": [325, 325, 490, 675],
+      "hole_capsule": {
+        "start": [399, 384],
+        "end": [377, 456],
+        "radius_start": 20,
+        "radius_end": 16,
+        "clip_ellipse": [388, 420, 29, 52, -16]
+      },
+      "sample_ellipse": [374, 493, 18, 44, -12],
+      "extension_ellipse": [388, 420, 31, 55, -16]
+    },
+    {
+      "id": "front_upper_leg_capsule",
+      "crop": [395, 505, 655, 1110],
+      "hole_capsule": {
+        "start": [498, 637],
+        "end": [522, 713],
+        "radius_start": 38,
+        "radius_end": 31,
+        "clip_ellipse": [510, 675, 50, 66, -10]
+      },
+      "sample_ellipse": [535, 770, 42, 64, -7],
+      "extension_ellipse": [510, 675, 52, 69, -10]
+    }
+  ]
+}

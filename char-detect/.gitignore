@@ -1,0 +1,13 @@
+# Model assets (download via tools/download_model.py)
+models/*.onnx
+models/*.json
+
+# Character library and generated outputs / local samples
+characters.npz
+outputs/
+samples/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

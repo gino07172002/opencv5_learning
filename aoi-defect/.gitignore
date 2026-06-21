@@ -1,0 +1,12 @@
+# Dataset (download via tools/download_data.py) and reference bundle
+data/
+reference.npz
+reference_template.png
+
+# Generated outputs (keep docs/ examples tracked)
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

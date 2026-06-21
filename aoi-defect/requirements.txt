@@ -1,0 +1,11 @@
+# Runtime dependencies for hybrid AOI defect inspection (CPU-only, no PyTorch).
+#
+# cv2 (OpenCV 5) is loaded from a local build (default D:\opencv5) by
+# aoidet/cv_loader.py — used for BOTH the [CLASSIC] imgproc half and the
+# [OpenCV5-DNN] half (DINOv2 runs through cv2.dnn). Set AOI_OPENCV_ROOT if your
+# build lives elsewhere, or `pip install opencv-python` to use a wheel.
+
+numpy>=1.24
+
+# Only needed to (down)load the dataset / DINOv2 model, not at inference time:
+huggingface_hub>=0.23

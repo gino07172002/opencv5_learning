@@ -1,0 +1,384 @@
+[
+  {
+    "id": "back_hair",
+    "texture": "res://assets/parts/back_hair.png",
+    "bone": "hair",
+    "pivot": [
+      565,
+      145
+    ],
+    "offset": [
+      476,
+      85
+    ],
+    "z_index": -30,
+    "size": [
+      385,
+      455
+    ]
+  },
+  {
+    "id": "back_ribbons",
+    "texture": "res://assets/parts/back_ribbons.png",
+    "bone": "hair",
+    "pivot": [
+      570,
+      145
+    ],
+    "offset": [
+      541,
+      101
+    ],
+    "z_index": -29,
+    "size": [
+      173,
+      131
+    ]
+  },
+  {
+    "id": "back_upper_arm",
+    "texture": "res://assets/parts/back_upper_arm.png",
+    "bone": "upper_arm_back",
+    "pivot": [
+      570,
+      405
+    ],
+    "offset": [
+      532,
+      367
+    ],
+    "z_index": -20,
+    "size": [
+      148,
+      245
+    ]
+  },
+  {
+    "id": "back_lower_arm",
+    "texture": "res://assets/parts/back_lower_arm.png",
+    "bone": "lower_arm_back",
+    "pivot": [
+      630,
+      565
+    ],
+    "offset": [
+      598,
+      516
+    ],
+    "z_index": -19,
+    "size": [
+      167,
+      224
+    ]
+  },
+  {
+    "id": "back_hand",
+    "texture": "res://assets/parts/back_hand.png",
+    "bone": "hand_back",
+    "pivot": [
+      730,
+      710
+    ],
+    "offset": [
+      696,
+      676
+    ],
+    "z_index": -18,
+    "size": [
+      101,
+      150
+    ]
+  },
+  {
+    "id": "back_upper_leg",
+    "texture": "res://assets/parts/back_upper_leg.png",
+    "bone": "upper_leg_back",
+    "pivot": [
+      535,
+      700
+    ],
+    "offset": [
+      489,
+      616
+    ],
+    "z_index": -15,
+    "size": [
+      196,
+      486
+    ]
+  },
+  {
+    "id": "back_lower_leg",
+    "texture": "res://assets/parts/back_lower_leg.png",
+    "bone": "lower_leg_back",
+    "pivot": [
+      635,
+      1055
+    ],
+    "offset": [
+      586,
+      1001
+    ],
+    "z_index": -14,
+    "size": [
+      269,
+      366
+    ]
+  },
+  {
+    "id": "back_foot",
+    "texture": "res://assets/parts/back_foot.png",
+    "bone": "foot_back",
+    "pivot": [
+      810,
+      1325
+    ],
+    "offset": [
+      771,
+      1266
+    ],
+    "z_index": -13,
+    "size": [
+      142,
+      197
+    ]
+  },
+  {
+    "id": "torso",
+    "texture": "res://assets/parts/torso.png",
+    "bone": "chest",
+    "pivot": [
+      470,
+      415
+    ],
+    "offset": [
+      356,
+      281
+    ],
+    "z_index": 0,
+    "size": [
+      264,
+      424
+    ]
+  },
+  {
+    "id": "pelvis",
+    "texture": "res://assets/parts/pelvis.png",
+    "bone": "hips",
+    "pivot": [
+      515,
+      675
+    ],
+    "offset": [
+      401,
+      531
+    ],
+    "z_index": 1,
+    "size": [
+      246,
+      304
+    ]
+  },
+  {
+    "id": "neck",
+    "texture": "res://assets/parts/neck.png",
+    "bone": "neck",
+    "pivot": [
+      480,
+      330
+    ],
+    "offset": [
+      426,
+      276
+    ],
+    "z_index": 2,
+    "size": [
+      124,
+      124
+    ]
+  },
+  {
+    "id": "head",
+    "texture": "res://assets/parts/head.png",
+    "bone": "head",
+    "pivot": [
+      465,
+      235
+    ],
+    "offset": [
+      329,
+      64
+    ],
+    "z_index": 10,
+    "size": [
+      281,
+      331
+    ]
+  },
+  {
+    "id": "front_hair",
+    "texture": "res://assets/parts/front_hair.png",
+    "bone": "head",
+    "pivot": [
+      465,
+      235
+    ],
+    "offset": [
+      329,
+      69
+    ],
+    "z_index": 12,
+    "size": [
+      191,
+      296
+    ]
+  },
+  {
+    "id": "front_ribbon",
+    "texture": "res://assets/parts/front_ribbon.png",
+    "bone": "head",
+    "pivot": [
+      570,
+      145
+    ],
+    "offset": [
+      531,
+      101
+    ],
+    "z_index": 13,
+    "size": [
+      125,
+      109
+    ]
+  },
+  {
+    "id": "front_upper_arm",
+    "texture": "res://assets/parts/front_upper_arm.png",
+    "bone": "upper_arm_front",
+    "pivot": [
+      410,
+      400
+    ],
+    "offset": [
+      328,
+      364
+    ],
+    "z_index": 5,
+    "size": [
+      119,
+      276
+    ]
+  },
+  {
+    "id": "front_lower_arm",
+    "texture": "res://assets/parts/front_lower_arm.png",
+    "bone": "lower_arm_front",
+    "pivot": [
+      360,
+      605
+    ],
+    "offset": [
+      296,
+      563
+    ],
+    "z_index": 6,
+    "size": [
+      104,
+      227
+    ]
+  },
+  {
+    "id": "front_hand",
+    "texture": "res://assets/parts/front_hand.png",
+    "bone": "hand_front",
+    "pivot": [
+      325,
+      760
+    ],
+    "offset": [
+      285,
+      731
+    ],
+    "z_index": 7,
+    "size": [
+      77,
+      133
+    ]
+  },
+  {
+    "id": "front_upper_leg",
+    "texture": "res://assets/parts/front_upper_leg.png",
+    "bone": "upper_leg_front",
+    "pivot": [
+      525,
+      690
+    ],
+    "offset": [
+      407,
+      555
+    ],
+    "z_index": 3,
+    "size": [
+      222,
+      544
+    ]
+  },
+  {
+    "id": "front_lower_leg",
+    "texture": "res://assets/parts/front_lower_leg.png",
+    "bone": "lower_leg_front",
+    "pivot": [
+      455,
+      1050
+    ],
+    "offset": [
+      341,
+      991
+    ],
+    "z_index": 4,
+    "size": [
+      172,
+      419
+    ]
+  },
+  {
+    "id": "front_foot",
+    "texture": "res://assets/parts/front_foot.png",
+    "bone": "foot_front",
+    "pivot": [
+      385,
+      1360
+    ],
+    "offset": [
+      224,
+      1316
+    ],
+    "z_index": 5,
+    "size": [
+      218,
+      178
+    ]
+  },
+  {
+    "id": "sword",
+    "texture": "res://assets/parts/sword.png",
+    "bone": "hand_back",
+    "pivot": [
+      10,
+      16
+    ],
+    "offset": [
+      0,
+      0
+    ],
+    "z_index": 20,
+    "size": [
+      250,
+      32
+    ],
+    "local_position": [
+      65,
+      0
+    ]
+  }
+]

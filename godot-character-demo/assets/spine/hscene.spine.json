@@ -1,0 +1,553 @@
+{
+  "skeleton": {
+    "hash": "",
+    "spine": "4.2.22",
+    "x": 0,
+    "y": 0,
+    "width": 768,
+    "height": 768,
+    "images": "./",
+    "audio": ""
+  },
+  "bones": [
+    {
+      "name": "__export_root_yup",
+      "y": 768,
+      "scaleY": -1
+    },
+    {
+      "name": "root",
+      "x": 384,
+      "y": 476.16,
+      "length": 46.08,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "spine",
+      "x": 384,
+      "y": 368.64,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "chest",
+      "x": 384,
+      "y": 276.48,
+      "length": 61.44,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "neck",
+      "x": 384,
+      "y": 168.96,
+      "length": 38.4,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "head",
+      "x": 384,
+      "y": 107.52,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "arm_l",
+      "x": 215.04,
+      "y": 261.12,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "forearm_l",
+      "x": 215.04,
+      "y": 345.6,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "arm_r",
+      "x": 552.96,
+      "y": 261.12,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "forearm_r",
+      "x": 552.96,
+      "y": 345.6,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "hip",
+      "x": 384,
+      "y": 522.24,
+      "length": 38.4,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "thigh_l",
+      "x": 322.56,
+      "y": 599.04,
+      "length": 92.16,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "calf_l",
+      "x": 322.56,
+      "y": 691.2,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "thigh_r",
+      "x": 445.44,
+      "y": 599.04,
+      "length": 92.16,
+      "parent": "__export_root_yup"
+    },
+    {
+      "name": "calf_r",
+      "x": 445.44,
+      "y": 691.2,
+      "length": 76.8,
+      "parent": "__export_root_yup"
+    }
+  ],
+  "slots": [
+    {
+      "name": "back_hair",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "handwear",
+      "bone": "spine",
+      "attachment": "main"
+    },
+    {
+      "name": "legwear",
+      "bone": "hip",
+      "attachment": "main"
+    },
+    {
+      "name": "footwear",
+      "bone": "thigh_l",
+      "attachment": "main"
+    },
+    {
+      "name": "topwear",
+      "bone": "chest",
+      "attachment": "main"
+    },
+    {
+      "name": "ears",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "face",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "nose",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "mouth",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "eyebrow",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "eyewhite",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "eyelash",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "irides",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "front_hair",
+      "bone": "head",
+      "attachment": "main"
+    },
+    {
+      "name": "headwear",
+      "bone": "head",
+      "attachment": "main"
+    }
+  ],
+  "ik": [],
+  "transform": [],
+  "path": [],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "back_hair": {
+          "main": {
+            "x": -4,
+            "y": 106.98,
+            "rotation": 0,
+            "width": 296,
+            "height": 303
+          }
+        },
+        "handwear": {
+          "main_2": {
+            "x": 2,
+            "y": 68.86,
+            "rotation": 0,
+            "width": 452,
+            "height": 619
+          },
+          "main": {
+            "x": 2,
+            "y": 68.86,
+            "rotation": 0,
+            "width": 452,
+            "height": 619,
+            "name": "main_2"
+          }
+        },
+        "legwear": {
+          "main_3": {
+            "x": -0.5,
+            "y": -90.24,
+            "rotation": 0,
+            "width": 181,
+            "height": 182
+          },
+          "main": {
+            "x": -0.5,
+            "y": -90.24,
+            "rotation": 0,
+            "width": 181,
+            "height": 182,
+            "name": "main_3"
+          }
+        },
+        "footwear": {
+          "main_4": {
+            "x": 62.44,
+            "y": 9.96,
+            "rotation": 0,
+            "width": 310,
+            "height": 288
+          },
+          "main": {
+            "x": 62.44,
+            "y": 9.96,
+            "rotation": 0,
+            "width": 310,
+            "height": 288,
+            "name": "main_4"
+          }
+        },
+        "topwear": {
+          "main_5": {
+            "x": 0.5,
+            "y": 7.52,
+            "rotation": 0,
+            "width": 127,
+            "height": 208
+          },
+          "main": {
+            "x": 0.5,
+            "y": 7.52,
+            "rotation": 0,
+            "width": 127,
+            "height": 208,
+            "name": "main_5"
+          }
+        },
+        "ears": {
+          "main_6": {
+            "x": 1,
+            "y": 49.98,
+            "rotation": 0,
+            "width": 136,
+            "height": 27
+          },
+          "main": {
+            "x": 1,
+            "y": 49.98,
+            "rotation": 0,
+            "width": 136,
+            "height": 27,
+            "name": "main_6"
+          }
+        },
+        "face": {
+          "main_7": {
+            "x": 5,
+            "y": 38.48,
+            "rotation": 0,
+            "width": 86,
+            "height": 98
+          },
+          "main": {
+            "x": 5,
+            "y": 38.48,
+            "rotation": 0,
+            "width": 86,
+            "height": 98,
+            "name": "main_7"
+          }
+        },
+        "nose": {
+          "main_8": {
+            "x": 4,
+            "y": 59.48,
+            "rotation": 0,
+            "width": 8,
+            "height": 8
+          },
+          "main": {
+            "x": 4,
+            "y": 59.48,
+            "rotation": 0,
+            "width": 8,
+            "height": 8,
+            "name": "main_8"
+          }
+        },
+        "mouth": {
+          "main_9": {
+            "x": 1.5,
+            "y": 73.98,
+            "rotation": 0,
+            "width": 21,
+            "height": 11
+          },
+          "main": {
+            "x": 1.5,
+            "y": 73.98,
+            "rotation": 0,
+            "width": 21,
+            "height": 11,
+            "name": "main_9"
+          }
+        },
+        "eyebrow": {
+          "main_10": {
+            "x": 4,
+            "y": 36.48,
+            "rotation": 0,
+            "width": 70,
+            "height": 8
+          },
+          "main": {
+            "x": 4,
+            "y": 36.48,
+            "rotation": 0,
+            "width": 70,
+            "height": 8,
+            "name": "main_10"
+          }
+        },
+        "eyewhite": {
+          "main_11": {
+            "x": 4,
+            "y": 50.98,
+            "rotation": 0,
+            "width": 66,
+            "height": 17
+          },
+          "main": {
+            "x": 4,
+            "y": 50.98,
+            "rotation": 0,
+            "width": 66,
+            "height": 17,
+            "name": "main_11"
+          }
+        },
+        "eyelash": {
+          "main_12": {
+            "x": 3,
+            "y": 47.98,
+            "rotation": 0,
+            "width": 76,
+            "height": 19
+          },
+          "main": {
+            "x": 3,
+            "y": 47.98,
+            "rotation": 0,
+            "width": 76,
+            "height": 19,
+            "name": "main_12"
+          }
+        },
+        "irides": {
+          "main_13": {
+            "x": 4,
+            "y": 48.98,
+            "rotation": 0,
+            "width": 54,
+            "height": 15
+          },
+          "main": {
+            "x": 4,
+            "y": 48.98,
+            "rotation": 0,
+            "width": 54,
+            "height": 15,
+            "name": "main_13"
+          }
+        },
+        "front_hair": {
+          "main_14": {
+            "x": 3.5,
+            "y": 24.98,
+            "rotation": 0,
+            "width": 103,
+            "height": 117
+          },
+          "main": {
+            "x": 3.5,
+            "y": 24.98,
+            "rotation": 0,
+            "width": 103,
+            "height": 117,
+            "name": "main_14"
+          }
+        },
+        "headwear": {
+          "main_15": {
+            "x": 4,
+            "y": 0.48,
+            "rotation": 0,
+            "width": 142,
+            "height": 46
+          },
+          "main": {
+            "x": 4,
+            "y": 0.48,
+            "rotation": 0,
+            "width": 142,
+            "height": 46,
+            "name": "main_15"
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "Anim_1": {
+      "bones": {
+        "arm_l": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 35
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": -35
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "forearm_l": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": 20
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": -20
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "arm_r": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": -35
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": 35
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        },
+        "forearm_r": {
+          "rotate": [
+            {
+              "time": 0,
+              "value": 0
+            },
+            {
+              "time": 0.5,
+              "value": -20
+            },
+            {
+              "time": 1,
+              "value": 0
+            },
+            {
+              "time": 1.5,
+              "value": 20
+            },
+            {
+              "time": 2,
+              "value": 0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

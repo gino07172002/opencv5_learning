@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "source_image": "res://assets/run_reference.jpg",
+  "source_dimensions": [485, 282],
+  "annotation_method": "agent_corrected_screen_landmarks",
+  "coordinate_system": {
+    "origin": "crop_top_left",
+    "x_positive": "screen_right",
+    "y_positive": "screen_down",
+    "canonical_facing": "screen_left"
+  },
+  "frames": [
+    {
+      "id": "run_ref_01",
+      "number": 1,
+      "phase": "contact",
+      "crop": [18, 55, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.53, 0.56],
+        "lead_ankle": [0.18, 0.93], "trail_ankle": [0.91, 0.46],
+        "lead_wrist": [0.30, 0.43], "trail_wrist": [0.68, 0.59]
+      }
+    },
+    {
+      "id": "run_ref_02",
+      "number": 2,
+      "phase": "compression",
+      "crop": [100, 55, 74, 91],
+      "landmarks": {
+        "head": [0.48, 0.18], "hips": [0.51, 0.58],
+        "lead_ankle": [0.28, 0.94], "trail_ankle": [0.84, 0.79],
+        "lead_wrist": [0.31, 0.44], "trail_wrist": [0.66, 0.62]
+      }
+    },
+    {
+      "id": "run_ref_03",
+      "number": 3,
+      "phase": "passing",
+      "crop": [180, 55, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.50, 0.57],
+        "lead_ankle": [0.39, 0.94], "trail_ankle": [0.67, 0.84],
+        "lead_wrist": [0.33, 0.47], "trail_wrist": [0.64, 0.63]
+      }
+    },
+    {
+      "id": "run_ref_04",
+      "number": 4,
+      "phase": "push",
+      "crop": [260, 55, 74, 91],
+      "landmarks": {
+        "head": [0.48, 0.18], "hips": [0.51, 0.57],
+        "lead_ankle": [0.48, 0.94], "trail_ankle": [0.61, 0.91],
+        "lead_wrist": [0.38, 0.53], "trail_wrist": [0.62, 0.62]
+      }
+    },
+    {
+      "id": "run_ref_05",
+      "number": 5,
+      "phase": "flight",
+      "crop": [340, 55, 74, 91],
+      "landmarks": {
+        "head": [0.48, 0.18], "hips": [0.52, 0.56],
+        "lead_ankle": [0.72, 0.88], "trail_ankle": [0.31, 0.78],
+        "lead_wrist": [0.62, 0.60], "trail_wrist": [0.24, 0.49]
+      }
+    },
+    {
+      "id": "run_ref_06",
+      "number": 6,
+      "phase": "flight",
+      "crop": [413, 55, 72, 91],
+      "landmarks": {
+        "head": [0.47, 0.18], "hips": [0.51, 0.55],
+        "lead_ankle": [0.88, 0.89], "trail_ankle": [0.19, 0.69],
+        "lead_wrist": [0.70, 0.59], "trail_wrist": [0.21, 0.45]
+      }
+    },
+    {
+      "id": "run_ref_07",
+      "number": 7,
+      "phase": "contact",
+      "crop": [18, 145, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.52, 0.56],
+        "lead_ankle": [0.90, 0.93], "trail_ankle": [0.16, 0.46],
+        "lead_wrist": [0.68, 0.43], "trail_wrist": [0.30, 0.59]
+      }
+    },
+    {
+      "id": "run_ref_08",
+      "number": 8,
+      "phase": "compression",
+      "crop": [100, 145, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.52, 0.58],
+        "lead_ankle": [0.82, 0.94], "trail_ankle": [0.26, 0.79],
+        "lead_wrist": [0.67, 0.44], "trail_wrist": [0.31, 0.62]
+      }
+    },
+    {
+      "id": "run_ref_09",
+      "number": 9,
+      "phase": "passing",
+      "crop": [180, 145, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.51, 0.57],
+        "lead_ankle": [0.65, 0.94], "trail_ankle": [0.37, 0.84],
+        "lead_wrist": [0.64, 0.47], "trail_wrist": [0.33, 0.63]
+      }
+    },
+    {
+      "id": "run_ref_10",
+      "number": 10,
+      "phase": "push",
+      "crop": [260, 145, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.51, 0.57],
+        "lead_ankle": [0.60, 0.94], "trail_ankle": [0.45, 0.91],
+        "lead_wrist": [0.61, 0.53], "trail_wrist": [0.38, 0.62]
+      }
+    },
+    {
+      "id": "run_ref_11",
+      "number": 11,
+      "phase": "flight",
+      "crop": [340, 145, 74, 91],
+      "landmarks": {
+        "head": [0.49, 0.18], "hips": [0.51, 0.56],
+        "lead_ankle": [0.29, 0.88], "trail_ankle": [0.72, 0.78],
+        "lead_wrist": [0.25, 0.60], "trail_wrist": [0.63, 0.49]
+      }
+    },
+    {
+      "id": "run_ref_12",
+      "number": 12,
+      "phase": "flight",
+      "crop": [413, 145, 72, 91],
+      "landmarks": {
+        "head": [0.48, 0.18], "hips": [0.51, 0.55],
+        "lead_ankle": [0.18, 0.89], "trail_ankle": [0.87, 0.69],
+        "lead_wrist": [0.21, 0.59], "trail_wrist": [0.70, 0.45]
+      }
+    }
+  ],
+  "sample_targets": [
+    {"sample_id": "run_00_contact", "frame_id": "run_ref_01", "phase": "contact", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "near_wrist", "b": "far_wrist", "min_gap": 0.02},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_01_contact", "frame_id": "run_ref_01", "phase": "contact", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "near_wrist", "b": "far_wrist", "min_gap": 0.02},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_02_compression", "frame_id": "run_ref_02", "phase": "compression", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.04},
+      {"type": "y_order", "a": "hips", "b": "near_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_03_passing", "frame_id": "run_ref_03", "phase": "passing", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.02},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_04_push", "frame_id": "run_ref_04", "phase": "push", "constraints": [
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.04},
+      {"type": "y_order", "a": "hips", "b": "near_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_05_push", "frame_id": "run_ref_05", "phase": "push", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.04},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_06_flight", "frame_id": "run_ref_06", "phase": "flight", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_07_flight", "frame_id": "run_ref_06", "phase": "flight", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_08_contact", "frame_id": "run_ref_07", "phase": "contact", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_09_contact", "frame_id": "run_ref_07", "phase": "contact", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.04},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_10_compression", "frame_id": "run_ref_08", "phase": "compression", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.04},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_11_passing", "frame_id": "run_ref_09", "phase": "passing", "constraints": [
+      {"type": "x_order", "a": "far_ankle", "b": "near_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "far_wrist", "b": "near_wrist", "min_gap": 0.02},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_12_push", "frame_id": "run_ref_10", "phase": "push", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.005},
+      {"type": "y_order", "a": "hips", "b": "far_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_13_push", "frame_id": "run_ref_11", "phase": "push", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.04},
+      {"type": "x_order", "a": "near_wrist", "b": "far_wrist", "min_gap": 0.02},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_14_flight", "frame_id": "run_ref_12", "phase": "flight", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "near_wrist", "b": "far_wrist", "min_gap": 0.04},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]},
+    {"sample_id": "run_15_flight", "frame_id": "run_ref_12", "phase": "flight", "constraints": [
+      {"type": "x_order", "a": "near_ankle", "b": "far_ankle", "min_gap": 0.08},
+      {"type": "x_order", "a": "near_wrist", "b": "far_wrist", "min_gap": 0.04},
+      {"type": "x_order", "a": "head", "b": "hips", "min_gap": 0.005}
+    ]}
+  ]
+}

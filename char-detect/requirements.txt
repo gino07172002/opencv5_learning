@@ -1,0 +1,14 @@
+# Runtime dependencies for char-detect (CPU-only, no PyTorch).
+#
+# cv2 (OpenCV 5) is loaded from a local build (default D:\opencv5) by
+# chardet/cv_loader.py — used for image ops + the person/face detector.
+# Set CHARDET_OPENCV_ROOT if your build lives elsewhere.
+
+numpy>=1.24
+
+# CCIP (character identity) runs on CPU via onnxruntime — its caformer LayerNorm
+# is not supported by cv2.dnn. This is the only sibling project that needs it.
+onnxruntime>=1.16
+
+# Only needed to download models, not at inference time:
+huggingface_hub>=0.23   # tools/download_model.py

@@ -1,0 +1,2032 @@
+{
+  "skeleton": {
+    "spine": "4.1.00",
+    "images": "res://assets/poolside_redo/parts/"
+  },
+  "metadata": {
+    "stage": 3,
+    "asset_mode": "safe_generated_poolside_rhythm",
+    "canvas": [
+      1024,
+      1536
+    ],
+    "safe_non_explicit": true,
+    "rhythm_source": "docs/poolside_redo/rhythm/rhythm_verified.json",
+    "animation_names": [
+      "phase_1_idle",
+      "phase_2_beat",
+      "phase_3_fast",
+      "phase_4_finale",
+      "bones_only_comparison"
+    ]
+  },
+  "bones": [
+    {
+      "name": "root",
+      "x": 0.0,
+      "y": -0.0
+    },
+    {
+      "name": "partner_root",
+      "parent": "root",
+      "x": 690.0,
+      "y": -780.0,
+      "length": 260
+    },
+    {
+      "name": "partner_body",
+      "parent": "partner_root",
+      "x": 0,
+      "y": 0,
+      "length": 520
+    },
+    {
+      "name": "dancer_root",
+      "parent": "root",
+      "x": 492.0,
+      "y": -900.0,
+      "length": 120
+    },
+    {
+      "name": "dancer_hips",
+      "parent": "dancer_root",
+      "x": 0,
+      "y": 0,
+      "length": 120
+    },
+    {
+      "name": "dancer_torso",
+      "parent": "dancer_root",
+      "x": 0,
+      "y": 180,
+      "length": 230
+    },
+    {
+      "name": "dancer_head",
+      "parent": "dancer_torso",
+      "x": 0,
+      "y": 250,
+      "length": 90
+    },
+    {
+      "name": "dancer_hair",
+      "parent": "dancer_head",
+      "x": 0,
+      "y": 15,
+      "length": 95
+    },
+    {
+      "name": "dancer_left_arm",
+      "parent": "dancer_torso",
+      "x": -82,
+      "y": 110,
+      "length": 220
+    },
+    {
+      "name": "dancer_right_arm",
+      "parent": "dancer_torso",
+      "x": 73,
+      "y": 110,
+      "length": 220
+    },
+    {
+      "name": "dancer_left_leg",
+      "parent": "dancer_root",
+      "x": -44,
+      "y": -30,
+      "length": 350
+    },
+    {
+      "name": "dancer_right_leg",
+      "parent": "dancer_root",
+      "x": 40,
+      "y": -30,
+      "length": 350
+    }
+  ],
+  "slots": [
+    {
+      "name": "partner_body_slot",
+      "bone": "partner_body",
+      "attachment": "partner_body"
+    },
+    {
+      "name": "dancer_hair_slot",
+      "bone": "dancer_hair",
+      "attachment": "dancer_hair"
+    },
+    {
+      "name": "dancer_left_leg_slot",
+      "bone": "dancer_left_leg",
+      "attachment": "dancer_left_leg"
+    },
+    {
+      "name": "dancer_right_leg_slot",
+      "bone": "dancer_right_leg",
+      "attachment": "dancer_right_leg"
+    },
+    {
+      "name": "dancer_hips_slot",
+      "bone": "dancer_hips",
+      "attachment": "dancer_hips"
+    },
+    {
+      "name": "dancer_torso_slot",
+      "bone": "dancer_torso",
+      "attachment": "dancer_torso"
+    },
+    {
+      "name": "dancer_left_arm_slot",
+      "bone": "dancer_left_arm",
+      "attachment": "dancer_left_arm"
+    },
+    {
+      "name": "dancer_right_arm_slot",
+      "bone": "dancer_right_arm",
+      "attachment": "dancer_right_arm"
+    },
+    {
+      "name": "dancer_head_slot",
+      "bone": "dancer_head",
+      "attachment": "dancer_head"
+    }
+  ],
+  "skins": [
+    {
+      "name": "default",
+      "attachments": {
+        "partner_body_slot": {
+          "partner_body": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/partner_body.png",
+            "x": -2.5,
+            "y": -37.5,
+            "width": 351,
+            "height": 1119
+          }
+        },
+        "dancer_hair_slot": {
+          "dancer_hair": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_hair.png",
+            "x": 6.0,
+            "y": -30.5,
+            "width": 358,
+            "height": 453
+          }
+        },
+        "dancer_left_leg_slot": {
+          "dancer_left_leg": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_left_leg.png",
+            "x": -41.0,
+            "y": -225.5,
+            "width": 154,
+            "height": 541
+          }
+        },
+        "dancer_right_leg_slot": {
+          "dancer_right_leg": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_right_leg.png",
+            "x": 44.5,
+            "y": -225.5,
+            "width": 159,
+            "height": 541
+          }
+        },
+        "dancer_hips_slot": {
+          "dancer_hips": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_hips.png",
+            "x": 0.5,
+            "y": -32.0,
+            "width": 199,
+            "height": 210
+          }
+        },
+        "dancer_torso_slot": {
+          "dancer_torso": {
+            "type": "mesh",
+            "path": "res://assets/poolside_redo/parts/dancer_torso.png",
+            "uvs": [
+              0,
+              0,
+              1,
+              0,
+              1,
+              1,
+              0,
+              1
+            ],
+            "triangles": [
+              0,
+              1,
+              2,
+              2,
+              3,
+              0
+            ],
+            "vertices": [
+              -139.0,
+              157.0,
+              139.0,
+              157.0,
+              139.0,
+              -203.0,
+              -139.0,
+              -203.0
+            ],
+            "hull": 4,
+            "width": 278,
+            "height": 360
+          }
+        },
+        "dancer_left_arm_slot": {
+          "dancer_left_arm": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_left_arm.png",
+            "x": -59.5,
+            "y": -145.5,
+            "width": 175,
+            "height": 365
+          }
+        },
+        "dancer_right_arm_slot": {
+          "dancer_right_arm": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_right_arm.png",
+            "x": 64.5,
+            "y": -145.5,
+            "width": 183,
+            "height": 365
+          }
+        },
+        "dancer_head_slot": {
+          "dancer_head": {
+            "type": "region",
+            "path": "res://assets/poolside_redo/parts/dancer_head.png",
+            "x": 0.5,
+            "y": 14.5,
+            "width": 219,
+            "height": 283
+          }
+        }
+      }
+    }
+  ],
+  "animations": {
+    "phase_1_idle": {
+      "duration": 1.2,
+      "loop": true,
+      "metadata": {
+        "hz": 0.0,
+        "intensity": 0.22,
+        "deform": true
+      },
+      "bones": {
+        "dancer_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.3,
+              "x": 2.2,
+              "y": 2.86
+            },
+            {
+              "time": 0.6,
+              "x": 0.0,
+              "y": 5.72
+            },
+            {
+              "time": 0.9,
+              "x": -2.2,
+              "y": 2.86
+            },
+            {
+              "time": 1.2,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "dancer_torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.3,
+              "value": 0.77
+            },
+            {
+              "time": 0.6,
+              "value": 0.0
+            },
+            {
+              "time": 0.9,
+              "value": -0.77
+            },
+            {
+              "time": 1.2,
+              "value": 0.0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.0,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.3,
+              "x": 1.0055,
+              "y": 0.9923
+            },
+            {
+              "time": 0.6,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.9,
+              "x": 0.997,
+              "y": 1.0042
+            },
+            {
+              "time": 1.2,
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "dancer_head": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.3,
+              "value": -0.484
+            },
+            {
+              "time": 0.6,
+              "value": -0.0
+            },
+            {
+              "time": 0.9,
+              "value": 0.484
+            },
+            {
+              "time": 1.2,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_hair": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.3,
+              "value": -0.66
+            },
+            {
+              "time": 0.6,
+              "value": -0.0
+            },
+            {
+              "time": 0.9,
+              "value": 0.66
+            },
+            {
+              "time": 1.2,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_left_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.3,
+              "value": -1.98
+            },
+            {
+              "time": 0.6,
+              "value": -0.0
+            },
+            {
+              "time": 0.9,
+              "value": 1.98
+            },
+            {
+              "time": 1.2,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_right_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.3,
+              "value": 1.98
+            },
+            {
+              "time": 0.6,
+              "value": 0.0
+            },
+            {
+              "time": 0.9,
+              "value": -1.98
+            },
+            {
+              "time": 1.2,
+              "value": 0.0
+            }
+          ]
+        },
+        "dancer_left_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.3,
+              "value": -0.88
+            },
+            {
+              "time": 0.6,
+              "value": 0.0
+            },
+            {
+              "time": 0.9,
+              "value": 0.0
+            },
+            {
+              "time": 1.2,
+              "value": 0.88
+            }
+          ]
+        },
+        "dancer_right_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.3,
+              "value": 0.88
+            },
+            {
+              "time": 0.6,
+              "value": -0.0
+            },
+            {
+              "time": 0.9,
+              "value": -0.0
+            },
+            {
+              "time": 1.2,
+              "value": -0.88
+            }
+          ]
+        },
+        "partner_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.3,
+              "x": 0.88,
+              "y": 1.32
+            },
+            {
+              "time": 0.6,
+              "x": 0.0,
+              "y": 2.64
+            },
+            {
+              "time": 0.9,
+              "x": -0.88,
+              "y": 1.32
+            },
+            {
+              "time": 1.2,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "partner_body": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.3,
+              "value": -0.44
+            },
+            {
+              "time": 0.6,
+              "value": -0.0
+            },
+            {
+              "time": 0.9,
+              "value": 0.44
+            },
+            {
+              "time": 1.2,
+              "value": -0.0
+            }
+          ]
+        }
+      },
+      "deform": {
+        "default": {
+          "dancer_torso_slot": {
+            "dancer_torso": [
+              {
+                "time": 0.0,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.3,
+                "offset": 0,
+                "vertices": [
+                  -0.88,
+                  1.54,
+                  0.88,
+                  1.54,
+                  -0.66,
+                  -1.1,
+                  0.66,
+                  -1.1
+                ]
+              },
+              {
+                "time": 0.6,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.9,
+                "offset": 0,
+                "vertices": [
+                  0.484,
+                  -0.847,
+                  -0.484,
+                  -0.847,
+                  0.363,
+                  0.605,
+                  -0.363,
+                  0.605
+                ]
+              },
+              {
+                "time": 1.2,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phase_2_beat": {
+      "duration": 0.7407,
+      "loop": true,
+      "metadata": {
+        "hz": 1.35,
+        "intensity": 1.0,
+        "deform": true
+      },
+      "bones": {
+        "dancer_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1852,
+              "x": 10.0,
+              "y": 13.0
+            },
+            {
+              "time": 0.3704,
+              "x": 0.0,
+              "y": 26.0
+            },
+            {
+              "time": 0.5555,
+              "x": -10.0,
+              "y": 13.0
+            },
+            {
+              "time": 0.7407,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "dancer_torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1852,
+              "value": 3.5
+            },
+            {
+              "time": 0.3704,
+              "value": 0.0
+            },
+            {
+              "time": 0.5555,
+              "value": -3.5
+            },
+            {
+              "time": 0.7407,
+              "value": 0.0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.0,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.1852,
+              "x": 1.025,
+              "y": 0.965
+            },
+            {
+              "time": 0.3704,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.5555,
+              "x": 0.9862,
+              "y": 1.0192
+            },
+            {
+              "time": 0.7407,
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "dancer_head": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1852,
+              "value": -2.2
+            },
+            {
+              "time": 0.3704,
+              "value": -0.0
+            },
+            {
+              "time": 0.5555,
+              "value": 2.2
+            },
+            {
+              "time": 0.7407,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_hair": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1852,
+              "value": -3.0
+            },
+            {
+              "time": 0.3704,
+              "value": -0.0
+            },
+            {
+              "time": 0.5555,
+              "value": 3.0
+            },
+            {
+              "time": 0.7407,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_left_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1852,
+              "value": -9.0
+            },
+            {
+              "time": 0.3704,
+              "value": -0.0
+            },
+            {
+              "time": 0.5555,
+              "value": 9.0
+            },
+            {
+              "time": 0.7407,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_right_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1852,
+              "value": 9.0
+            },
+            {
+              "time": 0.3704,
+              "value": 0.0
+            },
+            {
+              "time": 0.5555,
+              "value": -9.0
+            },
+            {
+              "time": 0.7407,
+              "value": 0.0
+            }
+          ]
+        },
+        "dancer_left_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1852,
+              "value": -4.0
+            },
+            {
+              "time": 0.3704,
+              "value": 0.0
+            },
+            {
+              "time": 0.5555,
+              "value": 0.0
+            },
+            {
+              "time": 0.7407,
+              "value": 4.0
+            }
+          ]
+        },
+        "dancer_right_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1852,
+              "value": 4.0
+            },
+            {
+              "time": 0.3704,
+              "value": -0.0
+            },
+            {
+              "time": 0.5555,
+              "value": -0.0
+            },
+            {
+              "time": 0.7407,
+              "value": -4.0
+            }
+          ]
+        },
+        "partner_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1852,
+              "x": 4.0,
+              "y": 6.0
+            },
+            {
+              "time": 0.3704,
+              "x": 0.0,
+              "y": 12.0
+            },
+            {
+              "time": 0.5555,
+              "x": -4.0,
+              "y": 6.0
+            },
+            {
+              "time": 0.7407,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "partner_body": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1852,
+              "value": -2.0
+            },
+            {
+              "time": 0.3704,
+              "value": -0.0
+            },
+            {
+              "time": 0.5555,
+              "value": 2.0
+            },
+            {
+              "time": 0.7407,
+              "value": -0.0
+            }
+          ]
+        }
+      },
+      "deform": {
+        "default": {
+          "dancer_torso_slot": {
+            "dancer_torso": [
+              {
+                "time": 0.0,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.1852,
+                "offset": 0,
+                "vertices": [
+                  -4.0,
+                  7.0,
+                  4.0,
+                  7.0,
+                  -3.0,
+                  -5.0,
+                  3.0,
+                  -5.0
+                ]
+              },
+              {
+                "time": 0.3704,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.5555,
+                "offset": 0,
+                "vertices": [
+                  2.2,
+                  -3.85,
+                  -2.2,
+                  -3.85,
+                  1.65,
+                  2.75,
+                  -1.65,
+                  2.75
+                ]
+              },
+              {
+                "time": 0.7407,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phase_3_fast": {
+      "duration": 0.5107,
+      "loop": true,
+      "metadata": {
+        "hz": 1.958,
+        "intensity": 0.78,
+        "deform": true
+      },
+      "bones": {
+        "dancer_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1277,
+              "x": 7.8,
+              "y": 10.14
+            },
+            {
+              "time": 0.2554,
+              "x": 0.0,
+              "y": 20.28
+            },
+            {
+              "time": 0.383,
+              "x": -7.8,
+              "y": 10.14
+            },
+            {
+              "time": 0.5107,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "dancer_torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 2.73
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": -2.73
+            },
+            {
+              "time": 0.5107,
+              "value": 0.0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.0,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.1277,
+              "x": 1.0195,
+              "y": 0.9727
+            },
+            {
+              "time": 0.2554,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.383,
+              "x": 0.9893,
+              "y": 1.015
+            },
+            {
+              "time": 0.5107,
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "dancer_head": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -1.716
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 1.716
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_hair": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -2.34
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 2.34
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_left_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -7.02
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 7.02
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_right_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 7.02
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": -7.02
+            },
+            {
+              "time": 0.5107,
+              "value": 0.0
+            }
+          ]
+        },
+        "dancer_left_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -3.12
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": 0.0
+            },
+            {
+              "time": 0.5107,
+              "value": 3.12
+            }
+          ]
+        },
+        "dancer_right_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 3.12
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": -0.0
+            },
+            {
+              "time": 0.5107,
+              "value": -3.12
+            }
+          ]
+        },
+        "partner_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1277,
+              "x": 3.12,
+              "y": 4.68
+            },
+            {
+              "time": 0.2554,
+              "x": 0.0,
+              "y": 9.36
+            },
+            {
+              "time": 0.383,
+              "x": -3.12,
+              "y": 4.68
+            },
+            {
+              "time": 0.5107,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "partner_body": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -1.56
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 1.56
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        }
+      },
+      "deform": {
+        "default": {
+          "dancer_torso_slot": {
+            "dancer_torso": [
+              {
+                "time": 0.0,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.1277,
+                "offset": 0,
+                "vertices": [
+                  -3.12,
+                  5.46,
+                  3.12,
+                  5.46,
+                  -2.34,
+                  -3.9,
+                  2.34,
+                  -3.9
+                ]
+              },
+              {
+                "time": 0.2554,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.383,
+                "offset": 0,
+                "vertices": [
+                  1.716,
+                  -3.003,
+                  -1.716,
+                  -3.003,
+                  1.287,
+                  2.145,
+                  -1.287,
+                  2.145
+                ]
+              },
+              {
+                "time": 0.5107,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "phase_4_finale": {
+      "duration": 0.4003,
+      "loop": true,
+      "metadata": {
+        "hz": 2.498,
+        "intensity": 0.6,
+        "deform": true
+      },
+      "bones": {
+        "dancer_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1001,
+              "x": 6.0,
+              "y": 7.8
+            },
+            {
+              "time": 0.2001,
+              "x": 0.0,
+              "y": 15.6
+            },
+            {
+              "time": 0.3002,
+              "x": -6.0,
+              "y": 7.8
+            },
+            {
+              "time": 0.4003,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "dancer_torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1001,
+              "value": 2.1
+            },
+            {
+              "time": 0.2001,
+              "value": 0.0
+            },
+            {
+              "time": 0.3002,
+              "value": -2.1
+            },
+            {
+              "time": 0.4003,
+              "value": 0.0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.0,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.1001,
+              "x": 1.015,
+              "y": 0.979
+            },
+            {
+              "time": 0.2001,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.3002,
+              "x": 0.9918,
+              "y": 1.0115
+            },
+            {
+              "time": 0.4003,
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "dancer_head": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1001,
+              "value": -1.32
+            },
+            {
+              "time": 0.2001,
+              "value": -0.0
+            },
+            {
+              "time": 0.3002,
+              "value": 1.32
+            },
+            {
+              "time": 0.4003,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_hair": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1001,
+              "value": -1.8
+            },
+            {
+              "time": 0.2001,
+              "value": -0.0
+            },
+            {
+              "time": 0.3002,
+              "value": 1.8
+            },
+            {
+              "time": 0.4003,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_left_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1001,
+              "value": -5.4
+            },
+            {
+              "time": 0.2001,
+              "value": -0.0
+            },
+            {
+              "time": 0.3002,
+              "value": 5.4
+            },
+            {
+              "time": 0.4003,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_right_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1001,
+              "value": 5.4
+            },
+            {
+              "time": 0.2001,
+              "value": 0.0
+            },
+            {
+              "time": 0.3002,
+              "value": -5.4
+            },
+            {
+              "time": 0.4003,
+              "value": 0.0
+            }
+          ]
+        },
+        "dancer_left_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1001,
+              "value": -2.4
+            },
+            {
+              "time": 0.2001,
+              "value": 0.0
+            },
+            {
+              "time": 0.3002,
+              "value": 0.0
+            },
+            {
+              "time": 0.4003,
+              "value": 2.4
+            }
+          ]
+        },
+        "dancer_right_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1001,
+              "value": 2.4
+            },
+            {
+              "time": 0.2001,
+              "value": -0.0
+            },
+            {
+              "time": 0.3002,
+              "value": -0.0
+            },
+            {
+              "time": 0.4003,
+              "value": -2.4
+            }
+          ]
+        },
+        "partner_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1001,
+              "x": 2.4,
+              "y": 3.6
+            },
+            {
+              "time": 0.2001,
+              "x": 0.0,
+              "y": 7.2
+            },
+            {
+              "time": 0.3002,
+              "x": -2.4,
+              "y": 3.6
+            },
+            {
+              "time": 0.4003,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "partner_body": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1001,
+              "value": -1.2
+            },
+            {
+              "time": 0.2001,
+              "value": -0.0
+            },
+            {
+              "time": 0.3002,
+              "value": 1.2
+            },
+            {
+              "time": 0.4003,
+              "value": -0.0
+            }
+          ]
+        }
+      },
+      "deform": {
+        "default": {
+          "dancer_torso_slot": {
+            "dancer_torso": [
+              {
+                "time": 0.0,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.1001,
+                "offset": 0,
+                "vertices": [
+                  -2.4,
+                  4.2,
+                  2.4,
+                  4.2,
+                  -1.8,
+                  -3.0,
+                  1.8,
+                  -3.0
+                ]
+              },
+              {
+                "time": 0.2001,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              },
+              {
+                "time": 0.3002,
+                "offset": 0,
+                "vertices": [
+                  1.32,
+                  -2.31,
+                  -1.32,
+                  -2.31,
+                  0.99,
+                  1.65,
+                  -0.99,
+                  1.65
+                ]
+              },
+              {
+                "time": 0.4003,
+                "offset": 0,
+                "vertices": [
+                  -0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  -0.0,
+                  -0.0,
+                  0.0,
+                  -0.0
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    "bones_only_comparison": {
+      "duration": 0.5107,
+      "loop": true,
+      "metadata": {
+        "hz": 1.958,
+        "intensity": 0.78,
+        "deform": false
+      },
+      "bones": {
+        "dancer_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1277,
+              "x": 7.8,
+              "y": 10.14
+            },
+            {
+              "time": 0.2554,
+              "x": 0.0,
+              "y": 20.28
+            },
+            {
+              "time": 0.383,
+              "x": -7.8,
+              "y": 10.14
+            },
+            {
+              "time": 0.5107,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "dancer_torso": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 2.73
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": -2.73
+            },
+            {
+              "time": 0.5107,
+              "value": 0.0
+            }
+          ],
+          "scale": [
+            {
+              "time": 0.0,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.1277,
+              "x": 1.0195,
+              "y": 0.9727
+            },
+            {
+              "time": 0.2554,
+              "x": 1.0,
+              "y": 1.0
+            },
+            {
+              "time": 0.383,
+              "x": 0.9893,
+              "y": 1.015
+            },
+            {
+              "time": 0.5107,
+              "x": 1.0,
+              "y": 1.0
+            }
+          ]
+        },
+        "dancer_head": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -1.716
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 1.716
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_hair": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -2.34
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 2.34
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_left_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -7.02
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 7.02
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        },
+        "dancer_right_arm": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 7.02
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": -7.02
+            },
+            {
+              "time": 0.5107,
+              "value": 0.0
+            }
+          ]
+        },
+        "dancer_left_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": 0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -3.12
+            },
+            {
+              "time": 0.2554,
+              "value": 0.0
+            },
+            {
+              "time": 0.383,
+              "value": 0.0
+            },
+            {
+              "time": 0.5107,
+              "value": 3.12
+            }
+          ]
+        },
+        "dancer_right_leg": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": 3.12
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": -0.0
+            },
+            {
+              "time": 0.5107,
+              "value": -3.12
+            }
+          ]
+        },
+        "partner_root": {
+          "translate": [
+            {
+              "time": 0.0,
+              "x": 0.0,
+              "y": 0.0
+            },
+            {
+              "time": 0.1277,
+              "x": 3.12,
+              "y": 4.68
+            },
+            {
+              "time": 0.2554,
+              "x": 0.0,
+              "y": 9.36
+            },
+            {
+              "time": 0.383,
+              "x": -3.12,
+              "y": 4.68
+            },
+            {
+              "time": 0.5107,
+              "x": -0.0,
+              "y": 0.0
+            }
+          ]
+        },
+        "partner_body": {
+          "rotate": [
+            {
+              "time": 0.0,
+              "value": -0.0
+            },
+            {
+              "time": 0.1277,
+              "value": -1.56
+            },
+            {
+              "time": 0.2554,
+              "value": -0.0
+            },
+            {
+              "time": 0.383,
+              "value": 1.56
+            },
+            {
+              "time": 0.5107,
+              "value": -0.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

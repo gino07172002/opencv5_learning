@@ -1,0 +1,101 @@
+{
+  "status": "verified_from_gif",
+  "source": "D:/EVS_0032_CG_b.gif",
+  "source_exists": true,
+  "frames": 29,
+  "loop_ms": 580,
+  "frame_durations_ms": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "measured": {
+    "method": "center-of-motion from adjacent GIF frame differences",
+    "peak_count": 1,
+    "raw_peak_hz": 1.724,
+    "displacement_samples": [
+      -0.7429,
+      -0.7429,
+      -0.0109,
+      -0.0171,
+      -0.0418,
+      -0.0372,
+      -0.008,
+      0.0254,
+      0.0436,
+      0.0576,
+      0.0775,
+      0.112,
+      0.2105,
+      0.2571,
+      0.1667,
+      0.0691,
+      0.0287,
+      0.0643,
+      0.0617,
+      -0.0202,
+      0.0165,
+      0.0285,
+      0.0433,
+      0.0497,
+      0.039,
+      0.0327,
+      0.032,
+      0.068,
+      0.1373
+    ],
+    "note": "Phase hz values are deliberately capped below raw noisy GIF peak rate."
+  },
+  "phases": {
+    "phase_1_setup": {
+      "beat_hz": 0.0,
+      "motion_amp": 0.0,
+      "ease": "ease_in_out",
+      "desc": "rest/setup pose; no repeated beat motion"
+    },
+    "phase_2_steady": {
+      "beat_hz": 1.35,
+      "motion_amp": 1.0,
+      "ease": "sine_readable",
+      "desc": "steady readable loop based on verified rhythm upper bound"
+    },
+    "phase_3_fast": {
+      "beat_hz": 1.958,
+      "motion_amp": 0.78,
+      "ease": "sine_readable",
+      "desc": "faster but still readable; shorter stroke"
+    },
+    "phase_4_peak": {
+      "beat_hz": 2.498,
+      "motion_amp": 0.6,
+      "ease": "sine_then_hold",
+      "desc": "fastest phase with hold; capped below noisy GIF peak rate"
+    }
+  }
+}

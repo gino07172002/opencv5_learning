@@ -1,0 +1,12 @@
+# Runtime dependencies for BiRefNet background removal (CPU-only, no PyTorch).
+#
+# This tool runs inference on onnxruntime (NOT cv2.dnn — see README). cv2
+# (OpenCV 5) is used only for image I/O and is loaded from a local build
+# (default D:\opencv5) by birefnetbg/cv_loader.py. Set BIREFNET_OPENCV_ROOT to
+# override, or `pip install opencv-python`.
+
+numpy>=1.24
+onnxruntime>=1.16          # BiRefNet inference (Swin backbone breaks under cv2.dnn)
+
+# Only needed to download the model, not at inference time:
+huggingface_hub>=0.23

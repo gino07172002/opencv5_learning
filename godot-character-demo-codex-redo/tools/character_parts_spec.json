@@ -1,0 +1,123 @@
+{
+  "source_size": [1024, 1536],
+  "required_parts": [
+    "back_hair", "back_ribbons",
+    "back_upper_arm", "back_lower_arm", "back_hand",
+    "back_upper_leg", "back_lower_leg", "back_foot",
+    "torso", "pelvis", "neck", "head", "front_hair", "front_ribbon",
+    "front_upper_arm", "front_lower_arm", "front_hand",
+    "front_upper_leg", "front_lower_leg", "front_foot", "sword"
+  ],
+  "parts": [
+    {
+      "id": "back_hair", "bone": "hair", "pivot": [565, 145], "z_index": -30,
+      "polygons": [[[480, 95], [620, 80], [705, 145], [830, 205], [905, 300], [885, 430], [805, 505], [690, 535], [585, 505], [520, 420], [480, 310]]],
+      "extensions": []
+    },
+    {
+      "id": "back_ribbons", "bone": "hair", "pivot": [570, 145], "z_index": -29,
+      "polygons": [[[545, 105], [650, 120], [720, 170], [690, 235], [610, 215], [555, 180]]],
+      "extensions": [{"center": [570, 145], "radius": 20}]
+    },
+    {
+      "id": "back_upper_arm", "bone": "upper_arm_back", "pivot": [570, 405], "z_index": -20,
+      "polygons": [[[552, 375], [618, 372], [660, 410], [675, 505], [658, 575], [620, 615], [582, 575], [563, 500]]],
+      "extensions": [{"center": [570, 405], "radius": 34}, {"center": [630, 565], "radius": 30}]
+    },
+    {
+      "id": "back_lower_arm", "bone": "lower_arm_back", "pivot": [630, 565], "z_index": -19,
+      "polygons": [[[610, 530], [675, 520], [716, 610], [760, 700], [735, 735], [690, 705], [645, 635]]],
+      "extensions": [{"center": [630, 565], "radius": 28}, {"center": [730, 710], "radius": 24}]
+    },
+    {
+      "id": "back_hand", "bone": "hand_back", "pivot": [730, 710], "z_index": -18,
+      "polygons": [[[700, 680], [754, 690], [795, 735], [802, 800], [770, 825], [725, 780]]],
+      "extensions": [{"center": [730, 710], "radius": 22}]
+    },
+    {
+      "id": "back_upper_leg", "bone": "upper_leg_back", "pivot": [535, 700], "z_index": -15,
+      "polygons": [[[505, 625], [580, 620], [625, 720], [660, 885], [680, 1035], [630, 1085], [575, 1010], [535, 875], [505, 760]]],
+      "extensions": [{"center": [535, 700], "radius": 42}, {"center": [635, 1055], "radius": 42}]
+    },
+    {
+      "id": "back_lower_leg", "bone": "lower_leg_back", "pivot": [635, 1055], "z_index": -14,
+      "polygons": [[[590, 1005], [675, 1010], [735, 1110], [820, 1260], [850, 1335], [805, 1370], [750, 1315], [675, 1215], [615, 1120]]],
+      "extensions": [{"center": [635, 1055], "radius": 40}]
+    },
+    {
+      "id": "back_foot", "bone": "foot_back", "pivot": [810, 1325], "z_index": -13,
+      "polygons": [[[770, 1280], [850, 1270], [905, 1330], [920, 1410], [885, 1470], [815, 1460], [785, 1395]]],
+      "extensions": []
+    },
+    {
+      "id": "torso", "bone": "chest", "pivot": [470, 415], "z_index": 0,
+      "polygons": [[[360, 320], [485, 285], [575, 330], [615, 445], [600, 565], [565, 675], [475, 700], [395, 635], [355, 500]]],
+      "extensions": [{"center": [475, 560], "radius": 42}]
+    },
+    {
+      "id": "pelvis", "bone": "hips", "pivot": [515, 675], "z_index": 1,
+      "polygons": [[[405, 555], [515, 535], [610, 570], [650, 700], [610, 790], [535, 830], [455, 775], [410, 680]]],
+      "extensions": [{"center": [515, 675], "radius": 48}]
+    },
+    {
+      "id": "neck", "bone": "neck", "pivot": [480, 330], "z_index": 2,
+      "polygons": [[[430, 285], [520, 280], [545, 355], [505, 395], [445, 375]]],
+      "extensions": [{"center": [480, 330], "radius": 26}]
+    },
+    {
+      "id": "head", "bone": "head", "pivot": [465, 235], "z_index": 10,
+      "polygons": [[[330, 65], [520, 55], [605, 145], [585, 285], [525, 375], [410, 390], [330, 300], [310, 175]]],
+      "extensions": [{"center": [480, 330], "radius": 28}]
+    },
+    {
+      "id": "front_hair", "bone": "head", "pivot": [465, 235], "z_index": 12,
+      "polygons": [
+        [[325, 85], [425, 65], [440, 170], [405, 285], [360, 350], [325, 290]],
+        [[435, 70], [515, 85], [510, 220], [485, 360], [455, 330], [455, 175]]
+      ],
+      "extensions": []
+    },
+    {
+      "id": "front_ribbon", "bone": "head", "pivot": [570, 145], "z_index": 13,
+      "polygons": [[[535, 105], [595, 105], [655, 130], [650, 195], [595, 205], [548, 175]]],
+      "extensions": [{"center": [570, 145], "radius": 18}]
+    },
+    {
+      "id": "front_upper_arm", "bone": "upper_arm_front", "pivot": [410, 400], "z_index": 5,
+      "polygons": [[[380, 380], [435, 380], [430, 475], [405, 565], [385, 635], [345, 625], [345, 545], [370, 455]]],
+      "extensions": [{"center": [410, 400], "radius": 32}, {"center": [360, 605], "radius": 28}]
+    },
+    {
+      "id": "front_lower_arm", "bone": "lower_arm_front", "pivot": [360, 605], "z_index": 6,
+      "polygons": [[[330, 565], [395, 570], [390, 660], [365, 755], [335, 785], [300, 750], [315, 650]]],
+      "extensions": [{"center": [360, 605], "radius": 28}, {"center": [325, 760], "radius": 22}]
+    },
+    {
+      "id": "front_hand", "bone": "hand_front", "pivot": [325, 760], "z_index": 7,
+      "polygons": [[[300, 735], [350, 735], [365, 790], [350, 855], [305, 865], [280, 805]]],
+      "extensions": [{"center": [325, 760], "radius": 22}]
+    },
+    {
+      "id": "front_upper_leg", "bone": "upper_leg_front", "pivot": [525, 690], "z_index": 3,
+      "polygons": [[[470, 570], [570, 555], [625, 625], [610, 760], [565, 900], [520, 1025], [465, 1075], [420, 1015], [430, 850], [450, 700]]],
+      "extensions": [{"center": [525, 690], "radius": 46}, {"center": [455, 1050], "radius": 44}]
+    },
+    {
+      "id": "front_lower_leg", "bone": "lower_leg_front", "pivot": [455, 1050], "z_index": 4,
+      "polygons": [[[405, 995], [505, 995], [510, 1100], [470, 1230], [425, 1370], [365, 1405], [335, 1355], [370, 1210], [400, 1100]]],
+      "extensions": [{"center": [455, 1050], "radius": 42}, {"center": [385, 1360], "radius": 34}]
+    },
+    {
+      "id": "front_foot", "bone": "foot_front", "pivot": [385, 1360], "z_index": 5,
+      "polygons": [[[345, 1320], [430, 1320], [450, 1390], [430, 1475], [355, 1500], [235, 1470], [215, 1435], [300, 1390]]],
+      "extensions": [{"center": [385, 1360], "radius": 34}]
+    },
+    {
+      "id": "sword", "bone": "hand_back", "pivot": [10, 16], "z_index": 20,
+      "generated": "sword",
+      "local_position": [65, 0],
+      "polygons": [],
+      "extensions": []
+    }
+  ]
+}

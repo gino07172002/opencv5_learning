@@ -1,0 +1,9 @@
+{
+  "source": "../anime-seg-detect/samples/af6fd972-f559-4a09-83a9-8d2d0e38aadc.png",
+  "foreground_mask": "../anime-seg-detect/outputs/af6fd972-f559-4a09-83a9-8d2d0e38aadc_mask.png",
+  "detector_json": "../anime-gender-detect/outputs/af6fd972-f559-4a09-83a9-8d2d0e38aadc_gender.json",
+  "rear_character_index": 0,
+  "front_character_index": 1,
+  "crop": [0, 70, 505, 768],
+  "output": "captures/overlap_lama"
+}

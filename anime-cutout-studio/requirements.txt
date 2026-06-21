@@ -1,0 +1,8 @@
+# CPU-only, no PyTorch at runtime. OpenCV 5 (cv2) loads from a local build
+# (default D:\opencv5), not pip — see ../anime-instance-sam for the loader.
+numpy
+onnxruntime          # SAM2 + LaMa ONNX inference
+Pillow               # tkinter image display (ImageTk) and LaMa I/O
+pytoshop             # write layered PSD of fine parts (Spine import)
+six                  # runtime dep of pytoshop (not auto-installed by it)
+# tkinter ships with Python on Windows; no pip install needed.

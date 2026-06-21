@@ -1,0 +1,10 @@
+# Model assets (download via tools/download_models.py; large)
+models/*.onnx
+
+# Generated outputs
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

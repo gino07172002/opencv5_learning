@@ -1,0 +1,5 @@
+# CPU-only, no PyTorch at runtime.
+# OpenCV 5 (cv2) is loaded from a local build (default D:\opencv5); not pip.
+numpy
+onnxruntime          # runs the split SAM (encoder + decoder) ONNX graphs
+huggingface_hub      # tools/download_models.py fetches the SAM ONNX files

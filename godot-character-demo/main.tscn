@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/character_rig.gd" id="2_rig"]
+[ext_resource type="Script" path="res://scripts/spine_importer.gd" id="3_spine"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="Character" type="CharacterBody2D" parent="."]
+position = Vector2(601, 554)
+script = ExtResource("2_rig")
+
+[node name="VisualRoot" type="Node2D" parent="Character"]
+scale = Vector2(0.3, 0.3)
+
+[node name="PartsRoot" type="Node2D" parent="Character/VisualRoot"]
+
+[node name="Skeleton2D" type="Skeleton2D" parent="Character/VisualRoot"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Character"]
+root_node = NodePath("..")
+
+[node name="ImportedCharacter" type="Node2D" parent="."]
+position = Vector2(1045, 554)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("3_spine")
+spine_json_path = "res://assets/spine/character.spine.json"
+draw_gizmos = false
