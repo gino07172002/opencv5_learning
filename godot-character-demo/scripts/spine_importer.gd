@@ -290,7 +290,7 @@ func _build_weighted_mesh_node(att: Dictionary, tex_path: String) -> Node2D:
 				per.append([bone_order[bi], wt, Vector2(bx, -by)])
 		binds.append(per)
 	var node = WeightedMeshScript.new()
-	node.setup(uvs, idx, binds, load(tex_path), skeleton)
+	node.setup(uvs, idx, binds, load(tex_path), skeleton, true)
 	return node
 
 

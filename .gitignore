@@ -67,3 +67,7 @@ Thumbs.db
 desktop.ini
 .idea/
 .vscode/
+
+# Editor/tool backup files
+*.bak
+*.orig

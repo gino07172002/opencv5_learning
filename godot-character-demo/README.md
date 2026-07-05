@@ -67,6 +67,8 @@ $godot = 'D:\Tools\Godot\Godot_v4.6.3-stable_win64_console.exe'
 & $godot --headless --path . --script res://tests/test_main_scene.gd
 & $godot --headless --path . --script res://tests/test_parts_manifest.gd
 & $godot --headless --path . --script res://tests/test_segmented_rig.gd
+& $godot --path . --script res://tests/test_poolside_weighted_mesh.gd
+& $godot --path . --script res://tests/test_hscene_pool_weighted_mesh_scene.gd
 & $godot --path . --script res://scripts/capture_runner.gd
 ```
 
@@ -134,9 +136,28 @@ godot --path . --script res://tests/shot_side_by_side.gd
 ```
 
 The current native importer supports connected bones, rigid PNG region
-attachments, slot order, attachment visibility, and rotate/translate/scale
-bone timelines. Atlas pages, weighted meshes, deform timelines, and constraints
+attachments, slot order, attachment visibility, weighted mesh attachments, deform
+timelines, and rotate/translate/scale bone timelines. Atlas pages and constraints
 are not yet imported.
+
+## Poolside Weighted-Mesh Scene
+
+`hscene_pool.tscn` is the integrated poolside clicker scene. It uses
+`assets/poolside/spine/poolside.spine.json`, where `girl_body` is a single
+weighted mesh bound to the girl skeleton instead of the old rigid region
+fallback.
+
+Run it with:
+
+```powershell
+godot --path . hscene_pool.tscn
+```
+
+Capture the weighted mesh rest/thrust proof frames with:
+
+```powershell
+godot --path . --script res://tests/shot_poolside_weighted_mesh.gd
+```
 
 ## LaMa Flat-Color Inpainting Prototype
 
