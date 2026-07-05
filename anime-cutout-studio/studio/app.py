@@ -70,8 +70,21 @@ class App:
         self.highlight_rgb = (255, 255, 255)   # overlay color of the selected part
 
         self.disp_img = None        # PhotoImage kept alive
-        self.scale = 1.0            # image->canvas scale
-        self.off = (0, 0)           # canvas offset of image top-left
+        self.scale = 1.0            # effective image->canvas scale (fit * zoom)
+        self.off = (0, 0)           # canvas offset of image top-left (px)
+        # View navigation: zoom is a user multiplier over the fit-to-canvas scale
+        # (1.0 == fit). pan is an extra offset in canvas px applied on top of the
+        # centered layout, letting the user scroll around when zoomed in.
+        self.zoom = 1.0
+        self.pan = [0, 0]
+        self._min_zoom = 0.1
+        self._max_zoom = 16.0
+        self._pan_drag = None       # (start_x, start_y, pan0) while panning
+        self._space_pan = False     # spacebar-held pan mode
+        self.zoom_var = None        # tk.DoubleVar for the slider (built later)
+        self.nav_canvas = None      # navigator minimap canvas
+        self.nav_img = None         # PhotoImage for the minimap
+        self._nav_drag = False
         self.sel: Character | None = None
         self.hole = None            # bool mask (image space) for inpaint
         self.preview_bgr = None
@@ -129,8 +142,44 @@ class App:
         body = ttk.Frame(self.root)
         body.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        side = ttk.Frame(body, padding=6)
-        side.pack(side=tk.LEFT, fill=tk.Y)
+        # Left column is a *scrollable* region so tall content (many characters,
+        # the cut panel, tree) never spills off-screen when the window is small
+        # or maximized on a short display. A Canvas hosts an inner frame; a
+        # vertical scrollbar + mouse-wheel scroll it.
+        side_wrap = ttk.Frame(body)
+        side_wrap.pack(side=tk.LEFT, fill=tk.Y)
+        side_canvas = tk.Canvas(side_wrap, width=270, highlightthickness=0,
+                                borderwidth=0)
+        side_scroll = ttk.Scrollbar(side_wrap, orient=tk.VERTICAL,
+                                    command=side_canvas.yview)
+        side_canvas.configure(yscrollcommand=side_scroll.set)
+        side_scroll.pack(side=tk.RIGHT, fill=tk.Y)
+        side_canvas.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        side = ttk.Frame(side_canvas, padding=6)
+        _side_win = side_canvas.create_window((0, 0), window=side, anchor=tk.NW)
+
+        def _side_configure(_e=None):
+            side_canvas.configure(scrollregion=side_canvas.bbox("all"))
+            # keep the inner frame the canvas width so children fill horizontally
+            side_canvas.itemconfigure(_side_win, width=side_canvas.winfo_width())
+        side.bind("<Configure>", _side_configure)
+        side_canvas.bind("<Configure>", _side_configure)
+
+        def _side_wheel(evt):
+            # Only scroll the side column when the pointer is actually over it, so
+            # this never steals the main image-canvas zoom wheel.
+            wx = side_canvas.winfo_rootx()
+            ww = side_canvas.winfo_width()
+            if not (wx <= evt.x_root <= wx + ww):
+                return
+            if getattr(evt, "num", None) == 4:
+                side_canvas.yview_scroll(-1, "units")
+            elif getattr(evt, "num", None) == 5:
+                side_canvas.yview_scroll(1, "units")
+            else:
+                side_canvas.yview_scroll(-1 if evt.delta > 0 else 1, "units")
+            return "break"
+        self._side_wheel = _side_wheel   # bound to root after canvas wheel (below)
 
         # Workspace switcher: Main (original) + each isolated character. Isolated
         # workspaces edit independently of the original (add box / paint / cut
@@ -164,6 +213,7 @@ class App:
         self.listbox = tk.Listbox(side, width=26, height=7, exportselection=False)
         self.listbox.pack(fill=tk.X)
         self.listbox.bind("<<ListboxSelect>>", self.on_select)
+        self._register_spinetree_drag(self.listbox, lambda: self.sel)
         gen_row = ttk.Frame(side)
         gen_row.pack(fill=tk.X, pady=(4, 0))
         ttk.Button(gen_row, text="Male", command=lambda: self.set_gender("male"),
@@ -190,14 +240,39 @@ class App:
         self.canvas.bind("<B3-Motion>", self.on_right_drag)
         self.canvas.bind("<ButtonRelease-1>", self.on_left_release)
         self.canvas.bind("<Configure>", self._on_canvas_configure)
+        # Wheel zoom (Windows/Mac use <MouseWheel>; X11 uses Button-4/5).
+        self.canvas.bind("<MouseWheel>", self._on_wheel)
+        self.canvas.bind("<Button-4>", self._on_wheel)
+        self.canvas.bind("<Button-5>", self._on_wheel)
+        # Pan: middle-drag, or hold Space then left-drag (CSP/PS style).
+        self.canvas.bind("<ButtonPress-2>", self._on_pan_start)
+        self.canvas.bind("<B2-Motion>", self._on_pan_move)
+        self.canvas.bind("<ButtonRelease-2>", self._on_pan_end)
+        # Spacebar toggles hand/pan mode; bound on root so it works canvas-wide.
+        self.root.bind("<KeyPress-space>", self._on_space_down)
+        self.root.bind("<KeyRelease-space>", self._on_space_up)
+        # Left column scroll wheel (gated by pointer-over-side inside the handler,
+        # so it never conflicts with the main-canvas zoom wheel above).
+        if getattr(self, "_side_wheel", None) is not None:
+            self.root.bind("<MouseWheel>", self._side_wheel, add="+")
+            self.root.bind("<Button-4>", self._side_wheel, add="+")
+            self.root.bind("<Button-5>", self._side_wheel, add="+")
 
         self._create_embedded_preview()
+        self._create_nav_overlay()
 
         # Cutout preview: embedded bottom-right panel plus optional pop-out.
         # Both refresh from the same thumbnail source on every refresh().
         self.pv_win = None
         self.pv_canvas = None
         self.pv_img = None
+        # Pop-out preview: selectable transparency background + independent
+        # zoom/pan (the embedded thumb always fits; only the pop-out navigates).
+        self.pv_bg = "checker"
+        self.pv_zoom = 1.0
+        self.pv_pan = [0, 0]
+        self._pv_pan_drag = None
+        self.pv_zoom_lbl = None
 
         self.status = ttk.Label(self.root, text="Open an image to begin.", anchor=tk.W,
                                 relief=tk.SUNKEN, padding=4)
@@ -244,6 +319,7 @@ class App:
         self.cut_panel.on_character_changed()
         self._rebuild_ws_bar()
         self.preview_bgr = self.st.image_bgr.copy()
+        self.zoom = 1.0; self.pan = [0, 0]
         self.set_status(f"Loaded {Path(path).name}. Click 'Auto separate' or carve "
                         "a character in Cut.")
         self.refresh()
@@ -270,6 +346,7 @@ class App:
             self.name_var.set("")
         self.cut_panel.on_character_changed()
         self._rebuild_ws_bar()
+        self.zoom = 1.0; self.pan = [0, 0]
         self.set_status(f"Loaded project: {path}")
         self.refresh()
 
@@ -297,6 +374,39 @@ class App:
             self.set_status(f"Error: {err}")
             return
         done(res)
+
+    def _register_spinetree_drag(self, widget, resolve_node):
+        """Make ``widget`` drag out a ``.spinetree.json`` for the node returned by
+        ``resolve_node()`` (a Character or Part) — the spine2d editor reads it and
+        builds a bone tree. Single file on purpose: multi-file OLE drags into
+        Chromium are unreliable. To hand a cutout to a paint app, use the
+        "Save cutout" button (it writes a tight-cropped PNG). No-ops w/o tkdnd."""
+        from .spinetree_drag import register_node_drag_source
+        from .spinetree_export import write_spinetree_tempfile
+
+        def build(node):
+            soft = getattr(self.cut_panel, "soft_export", True) if self.cut_panel else True
+            return str(write_spinetree_tempfile(self.st, node, soft=soft))
+
+        register_node_drag_source(widget, resolve_node, build)
+
+    def _register_png_drag(self, widget, resolve_node):
+        """Make ``widget`` drag out a tight-cropped ``.png`` of ``resolve_node()``
+        — for dropping the cutout into paint apps (Paint, Krita, …). Single file,
+        so it never interferes with the editor's json drag. No-ops w/o tkdnd."""
+        from .spinetree_drag import register_node_drag_source
+        from .spinetree_export import write_cutout_png_tempfile
+
+        def build(node):
+            return write_cutout_png_tempfile(self.st, node, soft=True)  # None if empty
+
+        register_node_drag_source(widget, resolve_node, build)
+
+    def _preview_drag_node(self):
+        """The node the preview currently shows — the drag-to-paint source."""
+        if self.mode.get() in ("cut", "brush") and self.cut_panel.sel_part is not None:
+            return self.cut_panel.sel_part
+        return self.sel
 
     def subject_action(self):
         """Enter in the Subject box: rename the selected character, else add
@@ -528,6 +638,9 @@ class App:
     def on_left(self, evt):
         if self.st.image_bgr is None or self.busy:
             return
+        if self._space_pan:                     # space held -> pan with left drag
+            self._on_pan_start(evt)
+            return
         if self.box_active:                     # start the rubber-band box
             self._drag_start = (evt.x, evt.y)
             self._rband = self.canvas.create_rectangle(
@@ -591,6 +704,9 @@ class App:
         self.refresh()
 
     def on_left_drag(self, evt):
+        if self._space_pan and self._pan_drag is not None:  # space+drag pan
+            self._on_pan_move(evt)
+            return
         if self.box_active and self._drag_start is not None:
             self.canvas.coords(self._rband, *self._drag_start, evt.x, evt.y)
             return
@@ -612,6 +728,9 @@ class App:
             self._brush_part(ix, iy, add=False)
 
     def on_left_release(self, evt):
+        if self._pan_drag is not None:          # end a space+left-drag pan
+            self._on_pan_end(evt)
+            return
         if not (self.box_active and self._drag_start is not None):
             return
         x0i, y0i = self._canvas_to_image(*self._drag_start)
@@ -755,10 +874,13 @@ class App:
                              command=self.open_preview_window)
         pop_btn.pack(side=tk.RIGHT, padx=2, pady=1)
 
+        title.config(text="Preview  (drag → paint app)")
         self.embedded_pv_canvas = tk.Canvas(self.embedded_pv_frame, bg="#2a2a2a",
-                                            highlightthickness=0)
+                                            highlightthickness=0, cursor="hand2")
         self.embedded_pv_canvas.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
         self.embedded_pv_canvas.bind("<Configure>", lambda _e: self._update_preview())
+        # Drag the preview image out as a tight-cropped PNG (for Paint/Krita/…).
+        self._register_png_drag(self.embedded_pv_canvas, self._preview_drag_node)
 
         grip = tk.Label(self.embedded_pv_frame, text="◢", bg="#2a2a2a",
                         fg="#d0d0d0", cursor="size_nw_se", padx=1, pady=0)
@@ -799,6 +921,9 @@ class App:
 
     def _on_canvas_configure(self, _event):
         self._place_embedded_preview()
+        if self.nav_canvas is not None:
+            self._place_nav_overlay()
+        self._clamp_pan()
         self.refresh()
 
     def _start_preview_move(self, event):
@@ -832,6 +957,28 @@ class App:
         self._place_embedded_preview()
         self._update_preview()
 
+    # Background options for previewing transparency. Solid colors help spot
+    # leftover/hollow cutting; magenta is the classic "any stray transparency
+    # screams at you" backdrop. Values are BGR (OpenCV order).
+    PV_BACKGROUNDS = {
+        "checker": None,                    # the checkerboard (special-cased)
+        "black":   (0, 0, 0),
+        "white":   (255, 255, 255),
+        "gray":    (128, 128, 128),
+        "magenta": (255, 0, 255),
+        "green":   (0, 255, 0),
+    }
+
+    def _pv_background(self, h, w):
+        """The backdrop (BGR, HxWx3) for the chosen preview background mode."""
+        mode = getattr(self, "pv_bg", "checker")
+        if mode == "checker" or mode not in self.PV_BACKGROUNDS:
+            return self._checkerboard(h, w)
+        color = self.PV_BACKGROUNDS[mode]
+        board = np.empty((h, w, 3), np.uint8)
+        board[:, :] = color
+        return board
+
     def _cutout_thumb_bgr(self):
         if self.st.image_bgr is None:
             return None
@@ -853,7 +1000,7 @@ class App:
         x0, y0 = max(0, x0 - m), max(0, y0 - m)
         x1, y1 = min(bgra.shape[1], x1 + m), min(bgra.shape[0], y1 + m)
         crop = bgra[y0:y1, x0:x1]
-        board = self._checkerboard(crop.shape[0], crop.shape[1])
+        board = self._pv_background(crop.shape[0], crop.shape[1])
         a = crop[:, :, 3:4].astype(np.float32) / 255.0
         comp = crop[:, :, :3].astype(np.float32) * a + board.astype(np.float32) * (1 - a)
         return comp.astype(np.uint8)
@@ -893,25 +1040,138 @@ class App:
             self._draw_empty_preview(self.pv_canvas)
             self.pv_img = None
             return
-        self.pv_img = self._fit_to_canvas(self.pv_canvas, thumb)
+        self.pv_img = self._render_popout(thumb)
+
+    def _render_popout(self, bgr):
+        """Draw ``bgr`` into the pop-out canvas honoring pv_zoom / pv_pan.
+
+        zoom == 1.0 fits the image to the canvas (like the embedded thumb);
+        higher zoom shows it larger, pannable by dragging."""
+        canvas = self.pv_canvas
+        cw = max(canvas.winfo_width(), 10)
+        ch = max(canvas.winfo_height(), 10)
+        h, w = bgr.shape[:2]
+        fit = min(cw / w, ch / h)
+        scale = fit * self.pv_zoom
+        nw, nh = max(1, int(round(w * scale))), max(1, int(round(h * scale)))
+        interp = cv2.INTER_AREA if scale < 1 else cv2.INTER_NEAREST
+        resized = cv2.resize(bgr, (nw, nh), interpolation=interp)
+        rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB)
+        img = ImageTk.PhotoImage(Image.fromarray(rgb))
+        canvas.delete("all")
+        cx = cw // 2 + int(self.pv_pan[0])
+        cy = ch // 2 + int(self.pv_pan[1])
+        canvas.create_image(cx, cy, image=img)
+        if self.pv_zoom_lbl is not None:
+            self.pv_zoom_lbl.config(text=f"{int(round(self.pv_zoom * 100))}%")
+        return img
 
     def open_preview_window(self):
         if self.pv_win is not None and tk.Toplevel.winfo_exists(self.pv_win):
             self.pv_win.lift(); self.pv_win.focus_force()
             return
         self.pv_win = tk.Toplevel(self.root)
-        self.pv_win.title("Cutout preview — drag corner to resize")
-        self.pv_win.geometry("420x560")
+        self.pv_win.title("Cutout preview — wheel to zoom, drag to pan")
+        self.pv_win.geometry("460x620")
+        self.pv_win.minsize(240, 240)
+
+        # Toolbar: transparency background + zoom controls.
+        bar = tk.Frame(self.pv_win, bg="#2b2b2b")
+        bar.pack(side=tk.TOP, fill=tk.X)
+        tk.Label(bar, text="BG:", bg="#2b2b2b", fg="#ddd").pack(side=tk.LEFT, padx=(6, 2))
+        swatches = {"checker": "#c8c8c8", "black": "#000000", "white": "#ffffff",
+                    "gray": "#808080", "magenta": "#ff00ff", "green": "#00ff00"}
+        self._pv_bg_btns = {}
+        for mode, hexc in swatches.items():
+            b = tk.Button(bar, width=2, bg=hexc,
+                          relief=(tk.SUNKEN if mode == self.pv_bg else tk.RAISED),
+                          command=lambda m=mode: self._set_pv_bg(m))
+            b.pack(side=tk.LEFT, padx=1, pady=3)
+            self._pv_bg_btns[mode] = b
+        # Zoom controls on the right.
+        tk.Button(bar, text="Fit", bg="#3b3b3b", fg="#eee", bd=0,
+                  command=self._pv_reset_view).pack(side=tk.RIGHT, padx=(2, 6))
+        tk.Button(bar, text="+", width=2, bg="#3b3b3b", fg="#eee", bd=0,
+                  command=lambda: self._pv_set_zoom(self.pv_zoom * 1.25)).pack(side=tk.RIGHT)
+        self.pv_zoom_lbl = tk.Label(bar, text="100%", width=6, bg="#2b2b2b",
+                                    fg="#ddd", anchor=tk.CENTER)
+        self.pv_zoom_lbl.pack(side=tk.RIGHT)
+        tk.Button(bar, text="−", width=2, bg="#3b3b3b", fg="#eee", bd=0,
+                  command=lambda: self._pv_set_zoom(self.pv_zoom / 1.25)).pack(side=tk.RIGHT)
+
         self.pv_canvas = tk.Canvas(self.pv_win, bg="#2a2a2a", highlightthickness=0)
         self.pv_canvas.pack(fill=tk.BOTH, expand=True)
         self.pv_canvas.bind("<Configure>", lambda e: self._update_preview())
+        self.pv_canvas.bind("<MouseWheel>", self._pv_on_wheel)
+        self.pv_canvas.bind("<Button-4>", self._pv_on_wheel)
+        self.pv_canvas.bind("<Button-5>", self._pv_on_wheel)
+        self.pv_canvas.bind("<ButtonPress-1>", self._pv_pan_start)
+        self.pv_canvas.bind("<B1-Motion>", self._pv_pan_move)
+        self.pv_canvas.bind("<ButtonRelease-1>", self._pv_pan_end)
         self.pv_win.protocol("WM_DELETE_WINDOW", self._close_preview_window)
+        self.pv_zoom = 1.0; self.pv_pan = [0, 0]
         self._update_preview()
+
+    # ---- pop-out preview: background + zoom/pan ----
+    def _set_pv_bg(self, mode):
+        self.pv_bg = mode
+        if hasattr(self, "_pv_bg_btns"):
+            for m, btn in self._pv_bg_btns.items():
+                btn.config(relief=(tk.SUNKEN if m == mode else tk.RAISED))
+        self._update_preview()
+
+    def _pv_set_zoom(self, z, anchor=None):
+        if self.pv_canvas is None:
+            return
+        z = max(0.1, min(32.0, z))
+        cw = max(self.pv_canvas.winfo_width(), 10)
+        ch = max(self.pv_canvas.winfo_height(), 10)
+        if anchor is not None:
+            ax, ay = anchor
+            # keep the point under the cursor fixed
+            cx = cw / 2 + self.pv_pan[0]
+            cy = ch / 2 + self.pv_pan[1]
+            k = z / self.pv_zoom if self.pv_zoom else 1
+            self.pv_pan[0] = (cx - ax) * k + ax - cw / 2
+            self.pv_pan[1] = (cy - ay) * k + ay - ch / 2
+        self.pv_zoom = z
+        self._update_preview()
+
+    def _pv_reset_view(self):
+        self.pv_zoom = 1.0; self.pv_pan = [0, 0]
+        self._update_preview()
+
+    def _pv_on_wheel(self, evt):
+        if getattr(evt, "num", None) == 4:
+            step = 1
+        elif getattr(evt, "num", None) == 5:
+            step = -1
+        else:
+            step = 1 if evt.delta > 0 else -1
+        self._pv_set_zoom(self.pv_zoom * (1.15 ** step), anchor=(evt.x, evt.y))
+        return "break"
+
+    def _pv_pan_start(self, evt):
+        self._pv_pan_drag = (evt.x, evt.y, list(self.pv_pan))
+        self.pv_canvas.config(cursor="fleur")
+
+    def _pv_pan_move(self, evt):
+        if self._pv_pan_drag is None:
+            return
+        sx, sy, pan0 = self._pv_pan_drag
+        self.pv_pan[0] = pan0[0] + (evt.x - sx)
+        self.pv_pan[1] = pan0[1] + (evt.y - sy)
+        self._update_preview()
+
+    def _pv_pan_end(self, _evt):
+        self._pv_pan_drag = None
+        self.pv_canvas.config(cursor="")
 
     def _close_preview_window(self):
         if self.pv_win is not None:
             self.pv_win.destroy()
         self.pv_win = self.pv_canvas = self.pv_img = None
+        self.pv_zoom_lbl = None
 
     @staticmethod
     def _checkerboard(h, w, cell=12):
@@ -923,33 +1183,301 @@ class App:
         board[~mask] = dark
         return board
 
+    # =========================================================== view: zoom/pan
+    def _clamp_zoom(self, z):
+        return max(self._min_zoom, min(self._max_zoom, z))
+
+    def _set_zoom(self, z, anchor=None):
+        """Set zoom to ``z``. If ``anchor`` (canvas px) is given, keep the image
+        point under it fixed (zoom toward the cursor); else keep canvas center."""
+        if self.st.image_bgr is None:
+            return
+        z = self._clamp_zoom(z)
+        if abs(z - self.zoom) < 1e-6:
+            return
+        h, w = self.st.image_bgr.shape[:2]
+        cw = max(self.canvas.winfo_width(), 10)
+        ch = max(self.canvas.winfo_height(), 10)
+        if anchor is None:
+            anchor = (cw / 2, ch / 2)
+        ax, ay = anchor
+        # Image coord currently under the anchor (using the present transform).
+        ox, oy = self.off
+        img_x = (ax - ox) / self.scale if self.scale else 0
+        img_y = (ay - oy) / self.scale if self.scale else 0
+        # New scale, then solve pan so that img point maps back under the anchor.
+        fit = self._fit_scale(w, h)
+        new_scale = fit * z
+        nw, nh = w * new_scale, h * new_scale
+        base_ox = (cw - nw) / 2
+        base_oy = (ch - nh) / 2
+        # want: base_ox + pan_x + img_x*new_scale == ax
+        self.pan[0] = ax - img_x * new_scale - base_ox
+        self.pan[1] = ay - img_y * new_scale - base_oy
+        self.zoom = z
+        self._clamp_pan()
+        self.refresh()
+
+    def _clamp_pan(self):
+        """Keep at least part of the image on-screen so it can't be lost."""
+        if self.st.image_bgr is None:
+            return
+        h, w = self.st.image_bgr.shape[:2]
+        cw = max(self.canvas.winfo_width(), 10)
+        ch = max(self.canvas.winfo_height(), 10)
+        fit = self._fit_scale(w, h)
+        scale = fit * self.zoom
+        nw, nh = w * scale, h * scale
+        base_ox = (cw - nw) / 2
+        base_oy = (ch - nh) / 2
+        margin = 40  # keep this many px of image reachable at the edges
+        # allowed range for off = base + pan so image stays partly visible
+        min_ox, max_ox = margin - nw, cw - margin
+        min_oy, max_oy = margin - nh, ch - margin
+        ox = base_ox + self.pan[0]
+        oy = base_oy + self.pan[1]
+        ox = max(min_ox, min(max_ox, ox))
+        oy = max(min_oy, min(max_oy, oy))
+        self.pan[0] = ox - base_ox
+        self.pan[1] = oy - base_oy
+
+    def _on_wheel(self, evt):
+        if self.st.image_bgr is None:
+            return
+        # Normalize direction across platforms.
+        if getattr(evt, "num", None) == 4:
+            step = 1
+        elif getattr(evt, "num", None) == 5:
+            step = -1
+        else:
+            step = 1 if evt.delta > 0 else -1
+        factor = 1.15 ** step
+        self._set_zoom(self.zoom * factor, anchor=(evt.x, evt.y))
+        return "break"
+
+    def reset_view(self):
+        self.zoom = 1.0
+        self.pan = [0, 0]
+        self.refresh()
+
+    # ---- panning (middle-drag or space+left-drag) ----
+    def _pan_cursor(self, on):
+        if on:
+            self.canvas.config(cursor="fleur")
+        else:
+            self.canvas.config(cursor="crosshair")
+
+    def _on_pan_start(self, evt):
+        if self.st.image_bgr is None:
+            return
+        self._pan_drag = (evt.x, evt.y, list(self.pan))
+        self._pan_cursor(True)
+        return "break"
+
+    def _on_pan_move(self, evt):
+        if self._pan_drag is None:
+            return
+        sx, sy, pan0 = self._pan_drag
+        self.pan[0] = pan0[0] + (evt.x - sx)
+        self.pan[1] = pan0[1] + (evt.y - sy)
+        self._clamp_pan()
+        self.refresh()
+        return "break"
+
+    def _on_pan_end(self, _evt):
+        self._pan_drag = None
+        self._pan_cursor(self._space_pan)
+        return "break"
+
+    def _on_space_down(self, _evt):
+        # Ignore if typing in an entry.
+        w = self.root.focus_get()
+        if isinstance(w, (tk.Entry, ttk.Entry)):
+            return
+        if not self._space_pan:
+            self._space_pan = True
+            self._pan_cursor(True)
+        return "break"
+
+    def _on_space_up(self, _evt):
+        self._space_pan = False
+        if self._pan_drag is None:
+            self._pan_cursor(False)
+
+    # =========================================================== view: overlays
+    def _create_nav_overlay(self):
+        """Top-right zoom slider + navigator minimap (child widgets of canvas)."""
+        panel = tk.Frame(self.canvas, bg="#2b2b2b", bd=1, relief=tk.RIDGE)
+        # Zoom controls row.
+        row = tk.Frame(panel, bg="#2b2b2b")
+        row.pack(side=tk.TOP, fill=tk.X, padx=4, pady=(4, 0))
+        tk.Button(row, text="−", width=2, command=lambda: self._set_zoom(self.zoom / 1.25),
+                  bg="#3b3b3b", fg="#eee", bd=0, activebackground="#4a4a4a").pack(side=tk.LEFT)
+        self.zoom_var = tk.DoubleVar(value=1.0)
+        self.zoom_slider = ttk.Scale(row, from_=self._min_zoom, to=self._max_zoom,
+                                     orient=tk.HORIZONTAL, length=120,
+                                     variable=self.zoom_var, command=self._on_slider)
+        self.zoom_slider.pack(side=tk.LEFT, padx=4)
+        tk.Button(row, text="+", width=2, command=lambda: self._set_zoom(self.zoom * 1.25),
+                  bg="#3b3b3b", fg="#eee", bd=0, activebackground="#4a4a4a").pack(side=tk.LEFT)
+        self.zoom_pct = tk.Label(row, text="100%", width=6, bg="#2b2b2b", fg="#ddd",
+                                 anchor=tk.E)
+        self.zoom_pct.pack(side=tk.LEFT)
+        tk.Button(row, text="Fit", width=3, command=self.reset_view,
+                  bg="#3b3b3b", fg="#eee", bd=0, activebackground="#4a4a4a").pack(side=tk.LEFT, padx=(4, 0))
+        # Navigator minimap.
+        self.nav_canvas = tk.Canvas(panel, width=180, height=140, bg="#1c1c1c",
+                                    highlightthickness=0, cursor="hand2")
+        self.nav_canvas.pack(side=tk.TOP, padx=4, pady=4)
+        self.nav_canvas.bind("<Button-1>", self._on_nav_click)
+        self.nav_canvas.bind("<B1-Motion>", self._on_nav_click)
+        self.nav_canvas.bind("<ButtonRelease-1>", lambda _e: setattr(self, "_nav_drag", False))
+        self.nav_panel = panel
+        self._place_nav_overlay()
+
+    def _place_nav_overlay(self):
+        cw = max(self.canvas.winfo_width(), 10)
+        self.canvas.create_window(cw - 8, 8, anchor=tk.NE, window=self.nav_panel,
+                                  tags=("nav_overlay",))
+        self.canvas.tag_raise("nav_overlay")
+
+    def _nav_dims(self):
+        """Minimap draw rect: full image fit inside the nav canvas, letterboxed."""
+        if self.st.image_bgr is None:
+            return None
+        h, w = self.st.image_bgr.shape[:2]
+        nvw = max(self.nav_canvas.winfo_width(), 180)
+        nvh = max(self.nav_canvas.winfo_height(), 140)
+        s = min(nvw / w, nvh / h)
+        dw, dh = int(w * s), int(h * s)
+        dx, dy = (nvw - dw) // 2, (nvh - dh) // 2
+        return s, dx, dy, dw, dh
+
+    def _update_nav(self):
+        if self.nav_canvas is None or self.st.image_bgr is None:
+            return
+        dims = self._nav_dims()
+        if dims is None:
+            return
+        s, dx, dy, dw, dh = dims
+        thumb = cv2.resize(self.st.image_bgr, (max(1, dw), max(1, dh)))
+        rgb = cv2.cvtColor(thumb, cv2.COLOR_BGR2RGB)
+        self.nav_img = ImageTk.PhotoImage(Image.fromarray(rgb))
+        self.nav_canvas.delete("all")
+        self.nav_canvas.create_image(dx, dy, anchor=tk.NW, image=self.nav_img)
+        # Viewport rectangle = which part of the image the main canvas shows.
+        cw = max(self.canvas.winfo_width(), 10)
+        ch = max(self.canvas.winfo_height(), 10)
+        ox, oy = self.off
+        # image-space visible window (px), clamped to image bounds
+        h, w = self.st.image_bgr.shape[:2]
+        vx0 = max(0, (0 - ox) / self.scale)
+        vy0 = max(0, (0 - oy) / self.scale)
+        vx1 = min(w, (cw - ox) / self.scale)
+        vy1 = min(h, (ch - oy) / self.scale)
+        rx0, ry0 = dx + vx0 * s, dy + vy0 * s
+        rx1, ry1 = dx + vx1 * s, dy + vy1 * s
+        self.nav_canvas.create_rectangle(rx0, ry0, rx1, ry1,
+                                         outline="#ffcc00", width=2)
+
+    def _on_nav_click(self, evt):
+        """Click/drag on the minimap re-centers the main view there."""
+        if self.st.image_bgr is None:
+            return
+        self._nav_drag = True
+        dims = self._nav_dims()
+        if dims is None:
+            return
+        s, dx, dy, dw, dh = dims
+        h, w = self.st.image_bgr.shape[:2]
+        img_x = (evt.x - dx) / s
+        img_y = (evt.y - dy) / s
+        img_x = max(0, min(w, img_x))
+        img_y = max(0, min(h, img_y))
+        # Center the main canvas on (img_x, img_y).
+        cw = max(self.canvas.winfo_width(), 10)
+        ch = max(self.canvas.winfo_height(), 10)
+        fit = self._fit_scale(w, h)
+        scale = fit * self.zoom
+        base_ox = (cw - w * scale) / 2
+        base_oy = (ch - h * scale) / 2
+        # want: base_ox + pan_x + img_x*scale == cw/2
+        self.pan[0] = cw / 2 - img_x * scale - base_ox
+        self.pan[1] = ch / 2 - img_y * scale - base_oy
+        self._clamp_pan()
+        self.refresh()
+
+    def _on_slider(self, _val):
+        if self.zoom_var is None:
+            return
+        self._set_zoom(float(self.zoom_var.get()))
+
+    def _sync_zoom_slider(self):
+        if self.zoom_var is None:
+            return
+        # Update without retriggering the command callback.
+        self.zoom_slider.configure(command="")
+        self.zoom_var.set(self.zoom)
+        self.zoom_slider.configure(command=self._on_slider)
+        if hasattr(self, "zoom_pct"):
+            self.zoom_pct.config(text=f"{int(round(self.zoom * 100))}%")
+
+    def _fit_scale(self, w, h):
+        """The image->canvas scale that fits the whole image (zoom == 1.0)."""
+        cw = max(self.canvas.winfo_width(), 10)
+        ch = max(self.canvas.winfo_height(), 10)
+        return min(cw / w, ch / h)
+
     def _show(self, bgr):
         cw = max(self.canvas.winfo_width(), 10)
         ch = max(self.canvas.winfo_height(), 10)
         h, w = bgr.shape[:2]
-        self.scale = min(cw / w, ch / h)
-        nw, nh = max(1, int(w * self.scale)), max(1, int(h * self.scale))
-        self.off = ((cw - nw) // 2, (ch - nh) // 2)
+        fit = self._fit_scale(w, h)
+        self.scale = fit * self.zoom
+        nw, nh = max(1, int(round(w * self.scale))), max(1, int(round(h * self.scale)))
+        # Centered layout plus the user's pan offset.
+        ox = (cw - nw) // 2 + int(self.pan[0])
+        oy = (ch - nh) // 2 + int(self.pan[1])
+        self.off = (ox, oy)
         rgb = cv2.cvtColor(cv2.resize(bgr, (nw, nh)), cv2.COLOR_BGR2RGB)
         self.disp_img = ImageTk.PhotoImage(Image.fromarray(rgb))
         self.canvas.delete("main_image")
-        self.canvas.create_image(self.off[0], self.off[1], anchor=tk.NW,
+        self.canvas.create_image(ox, oy, anchor=tk.NW,
                                  image=self.disp_img, tags=("main_image",))
         self._place_embedded_preview()
+        self._update_nav()
+        self._sync_zoom_slider()
 
     # --------------------------------------------------------------- saving
     def save_cutout(self):
-        if self.sel is None:
-            messagebox.showinfo("Save", "Pick a character first.")
+        """Save a TIGHT-CROPPED PNG of the selected part (else character) — the
+        image to open/drag into paint apps. Uses the same flatten+crop as the
+        drag-out so it isn't a full-canvas mostly-transparent image."""
+        from .spinetree_export import (_flatten_composite_bgra, _alpha_bbox)
+        node = (self.cut_panel.sel_part
+                if self.mode.get() in ("cut", "brush") and self.cut_panel.sel_part is not None
+                else self.sel)
+        if node is None:
+            messagebox.showinfo("Save", "Pick a character or part first.")
             return
-        g = self.sel.gender if self.sel.gender != "?" else "char"
+        name = getattr(node, "name", "") or (
+            (self.sel.gender if self.sel and self.sel.gender != "?" else "char")
+            + f"_{getattr(self.sel, 'index', 0)}")
         path = filedialog.asksaveasfilename(
-            defaultextension=".png", initialfile=f"{g}_{self.sel.index}.png",
+            defaultextension=".png", initialfile=f"{name}.png",
             filetypes=[("PNG", "*.png")])
         if not path:
             return
-        cv2.imwrite(path, self.st.cutout_rgba(self.sel))
-        self.set_status(f"Saved cutout: {path}")
+        bgra = _flatten_composite_bgra(self.st, node, soft=True)
+        if bgra is None:
+            messagebox.showinfo("Save", "Nothing to save (empty cutout).")
+            return
+        bbox = _alpha_bbox(bgra)
+        if bbox is not None:
+            x0, y0, x1, y1 = bbox
+            bgra = bgra[y0:y1, x0:x1]                 # tight crop
+        cv2.imwrite(path, bgra)
+        self.set_status(f"Saved cropped cutout: {path}")
 
     def save_image(self):
         if self.st.image_bgr is None:
@@ -1001,8 +1529,8 @@ class App:
 
 
 def main():
-    root = tk.Tk()
-    root.geometry("1180x780")
+    from .spinetree_drag import make_dnd_root
+    root = make_dnd_root("1180x780")
     App(root)
     root.mainloop()
 

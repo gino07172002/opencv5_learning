@@ -218,6 +218,10 @@ class Studio:
         self._gender = None
         self._clipseg = None
         self._last_peak = 0.0          # CLIPSeg peak of the most recent part search
+        # Fill enclosed interior holes + harden interior alpha on cutouts so
+        # high-contrast features (logos, highlights) don't read as see-through.
+        # Toggleable from the UI; default on. See _solidify_alpha.
+        self.solid_fill = True
 
     # --- workspace state mirroring ------------------------------------------
     _WS_FIELDS = ("image_bgr", "source_path", "_encoded", "_fg_prob",
@@ -398,15 +402,37 @@ class Studio:
     def clipseg(self):
         """CLIPSeg text->heatmap detector (clipseg-detect), or None if missing."""
         if self._clipseg is None:
-            try:
-                from clipsegdet import config as cc
-                from clipsegdet.detector import ClipSegDetector
-                if Path(cc.DEFAULT_MODEL).is_file():
-                    self._clipseg = ClipSegDetector(
-                        cc.DEFAULT_MODEL, cc.DEFAULT_VOCAB, cc.DEFAULT_MERGES)
-            except Exception:
-                self._clipseg = None
+            self._clipseg = self._make_clipseg()
         return self._clipseg
+
+    @staticmethod
+    def _make_clipseg():
+        try:
+            from clipsegdet import config as cc
+            from clipsegdet.detector import ClipSegDetector
+            if Path(cc.DEFAULT_MODEL).is_file():
+                return ClipSegDetector(cc.DEFAULT_MODEL, cc.DEFAULT_VOCAB,
+                                       cc.DEFAULT_MERGES)
+        except Exception:
+            pass
+        return None
+
+    def _clipseg_heatmap(self, prompt: str) -> np.ndarray:
+        """CLIPSeg heatmap for ``prompt``, resilient to the cv2.dnn re-entrancy
+        crash: the underlying ONNX net can fail on the 2nd+ call in a process, so
+        if a call throws we rebuild a fresh detector once and retry. Keeps repeat
+        text-cuts in one session working."""
+        det = self.clipseg
+        if det is None:
+            raise RuntimeError("CLIPSeg model not found in ../clipseg-detect/models.")
+        try:
+            return det.heatmap(self.image_bgr, prompt)
+        except Exception:
+            fresh = self._make_clipseg()          # rebuild the net and retry once
+            if fresh is None:
+                raise
+            self._clipseg = fresh
+            return fresh.heatmap(self.image_bgr, prompt)
 
     # --- image + auto separation --------------------------------------------
     def load_image(self, path: str) -> np.ndarray:
@@ -684,12 +710,9 @@ class Studio:
                 progress(message)
 
         report(f'Loading CLIPSeg for "{prompt}"...')
-        det = self.clipseg
-        if det is None:
-            raise RuntimeError("CLIPSeg model not found in ../clipseg-detect/models.")
         h, w = self.image_bgr.shape[:2]
         report(f'Searching image for "{prompt}"...')
-        hm = cv2.resize(det.heatmap(self.image_bgr, prompt).astype(np.float32), (w, h))
+        hm = cv2.resize(self._clipseg_heatmap(prompt).astype(np.float32), (w, h))
         peak = float(hm.max())
         if peak < 0.20:
             report(f'No confident match for "{prompt}" (max match {peak:.2f}).')
@@ -1040,7 +1063,7 @@ class Studio:
         node_name = (name or prompt).strip() or prompt
         h, w = self.image_bgr.shape[:2]
         clip = clip.astype(np.float32)
-        hm = cv2.resize(det.heatmap(self.image_bgr, prompt).astype(np.float32), (w, h))
+        hm = cv2.resize(self._clipseg_heatmap(prompt).astype(np.float32), (w, h))
         hm = hm * clip                          # restrict to the clip domain
         peak = float(hm.max())
         self._last_peak = peak
@@ -1074,10 +1097,9 @@ class Studio:
         Search the base term once; split the matched region into its two largest
         connected blobs; SAM2 each from its own peak; name by viewer-side
         (image-left = "left"). Falls back to a single part if only one blob."""
-        det = self.clipseg
         h, w = self.image_bgr.shape[:2]
         clip = clip.astype(np.float32)
-        hm = cv2.resize(det.heatmap(self.image_bgr, base).astype(np.float32), (w, h))
+        hm = cv2.resize(self._clipseg_heatmap(base).astype(np.float32), (w, h))
         hm = hm * clip
         peak = float(hm.max())
         self._last_peak = peak
@@ -1156,13 +1178,62 @@ class Studio:
         report(f'  + {part.name}')
         return part
 
-    def part_cutout_rgba(self, part: Part, soft: bool = True) -> np.ndarray:
-        """Full-canvas RGBA of one part (alpha = its soft/binary mask)."""
+    @staticmethod
+    def _solidify_alpha(prob: np.ndarray, thr: float = 0.5,
+                        soft_edge: bool = True) -> np.ndarray:
+        """Turn a soft SAM2/matte probability into a solid-interior alpha (uint8).
+
+        Fixes the "hollow" look where high-contrast interior features (a white
+        logo, latex highlights) let the anime-foreground matte punch semi-
+        transparent holes through the part. We:
+
+        1. Threshold to the part's *shape*.
+        2. Flood-fill the background inward from the image border. Whatever the
+           flood can't reach is an **enclosed** interior hole — fill only those.
+           (A concavity that opens to the outside, e.g. the gap between arms, is
+           reachable and stays transparent, so this can never grab neighbouring
+           content — it only closes holes your own mask fully surrounds.)
+        3. Force the interior to full opacity; keep a soft antialiased rim from
+           the original prob so edges (hair, etc.) don't get a hard staircase.
+        """
+        shape = (prob > thr).astype(np.uint8)
+        if not shape.any():
+            return np.zeros(prob.shape, np.uint8)
+        h, w = shape.shape
+        # Flood the background from a 1px border so border-connected zeros are
+        # "outside"; the remaining zeros inside `shape` are enclosed holes.
+        ff = shape.copy()
+        mask = np.zeros((h + 2, w + 2), np.uint8)
+        cv2.floodFill(ff, mask, (0, 0), 1)          # (0,0) assumed background
+        holes = (ff == 0)                            # unreached zeros == interior holes
+        solid = shape.astype(bool) | holes           # shape with holes filled
+        alpha = solid.astype(np.float32)
+        if soft_edge:
+            # Keep the antialiased outer edge: where the original prob is between
+            # ~0 and 1 AND lies on the boundary, blend it in so the rim isn't hard.
+            rim = solid & (prob < 1.0)
+            alpha[rim] = np.maximum(alpha[rim] * 0.0, np.clip(prob[rim], 0, 1))
+            alpha = np.maximum(alpha, solid.astype(np.float32) * np.clip(prob, 0, 1))
+            # Interior (eroded) is forced fully opaque so no see-through remains.
+            interior = cv2.erode(solid.astype(np.uint8), np.ones((3, 3), np.uint8))
+            alpha[interior.astype(bool)] = 1.0
+        return np.clip(alpha * 255, 0, 255).astype(np.uint8)
+
+    def part_cutout_rgba(self, part: Part, soft: bool = True,
+                         solid: bool | None = None) -> np.ndarray:
+        """Full-canvas RGBA of one part (alpha = its soft/binary mask).
+
+        ``solid`` (default: follow ``self.solid_fill``) fills enclosed interior
+        holes and hardens the interior alpha so high-contrast features don't read
+        as see-through. ``None`` uses the studio-wide toggle."""
         bgra = cv2.cvtColor(self.image_bgr, cv2.COLOR_BGR2BGRA)
         if part.prob is None:
             bgra[:, :, 3] = 0
             return bgra
-        if soft:
+        use_solid = self.solid_fill if solid is None else solid
+        if use_solid:
+            bgra[:, :, 3] = self._solidify_alpha(part.prob, soft_edge=soft)
+        elif soft:
             bgra[:, :, 3] = np.clip(part.prob * 255, 0, 255).astype(np.uint8)
         else:
             bgra[:, :, 3] = (part.prob > 0.5).astype(np.uint8) * 255
@@ -1212,11 +1283,21 @@ class Studio:
             m = (cc == big).astype(np.uint8)
         return m.astype(bool)
 
-    def cutout_rgba(self, ch: Character, soft: bool = True) -> np.ndarray:
-        """Transparent RGBA cutout of one character (clean, exclusive)."""
+    def cutout_rgba(self, ch: Character, soft: bool = True,
+                    solid: bool | None = None) -> np.ndarray:
+        """Transparent RGBA cutout of one character (clean, exclusive).
+
+        ``solid`` (default: follow ``self.solid_fill``) fills enclosed interior
+        holes so the body reads solid instead of see-through."""
         m = self.clean_mask(ch)
         bgra = cv2.cvtColor(self.image_bgr, cv2.COLOR_BGR2BGRA)
-        if soft and ch.prob is not None:
+        use_solid = self.solid_fill if solid is None else solid
+        if use_solid and ch.prob is not None:
+            # Constrain the prob to the clean (exclusive) mask, then solidify so
+            # interior holes fill but the exclusive edge is preserved.
+            constrained = np.where(m, ch.prob, 0.0).astype(np.float32)
+            bgra[:, :, 3] = self._solidify_alpha(constrained, soft_edge=soft)
+        elif soft and ch.prob is not None:
             alpha = np.where(m, ch.prob, 0.0)
             bgra[:, :, 3] = np.clip(alpha * 255, 0, 255).astype(np.uint8)
         else:

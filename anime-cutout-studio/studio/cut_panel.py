@@ -48,6 +48,15 @@ class CutPanel:
                                     foreground="#357")
         self.target_lbl.pack(anchor=tk.W, pady=(2, 4))
 
+        # Solid fill: close enclosed interior holes so a cut part isn't see-through
+        # where a logo/highlight fooled the matte. On by default; off keeps the
+        # raw soft alpha (e.g. genuinely translucent hair strands). Placed up top
+        # so it's always visible even when the panel is tall.
+        self.solid_var = tk.BooleanVar(value=bool(getattr(self.app.st, "solid_fill", True)))
+        ttk.Checkbutton(f, text="Solid fill (close interior holes)",
+                        variable=self.solid_var,
+                        command=self._on_solid_toggle).pack(anchor=tk.W, pady=(0, 4))
+
         # Layer name (the cut part's tree node + PSD layer label) — free text,
         # default parts only as suggestions. Distinct from a character's Subject.
         name_row = ttk.Frame(f); name_row.pack(fill=tk.X)
@@ -81,6 +90,8 @@ class CutPanel:
         self.tree = ttk.Treeview(f, height=8, show="tree", selectmode="browse")
         self.tree.pack(fill=tk.X)
         self.tree.bind("<<TreeviewSelect>>", self._on_tree_select)
+        # Drag a tree node out → a .spinetree.json the editor turns into bones+slots.
+        self.app._register_spinetree_drag(self.tree, self._drag_node)
         trow = ttk.Frame(f); trow.pack(fill=tk.X, pady=(4, 0))
         ttk.Button(trow, text="Remove", command=self.remove_selected).pack(side=tk.LEFT)
         self.del_point_btn = ttk.Button(trow, text="Delete point",
@@ -140,6 +151,16 @@ class CutPanel:
                 if part is self.sel_part:
                     self.tree.selection_set(iid)
                     break
+
+    def _on_solid_toggle(self):
+        self.app.st.solid_fill = bool(self.solid_var.get())
+        # Preview (embedded/pop-out) reads cutouts, so refresh to show the effect.
+        self.app._update_preview()
+
+    def _drag_node(self):
+        """Node to drag out: the highlighted tree Part, else the whole character
+        (so dragging with nothing selected still exports the character subtree)."""
+        return self.sel_part if self.sel_part is not None else self.app.sel
 
     def _on_tree_select(self, _evt):
         sel = self.tree.selection()
