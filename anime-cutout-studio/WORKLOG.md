@@ -84,3 +84,31 @@ M3 改動尚未 commit。
 注意：`docs/_m2_verify.py` 是 throwaway 要決定刪或 gitignore；README 別再提 sibling 專案為前提。
 
 **環境**：Windows, Python 3.13.14；HF 模型已下載在 `<repo>/models/`（1.7GB，gitignored）。
+
+---
+
+## 2026-07-21 — M3 已 commit+push；M4 完成（發布收尾）
+
+**commit**：`20d6f4c` (M3) 已 push origin/main。
+
+**M4 做到哪**：
+- 刪 throwaway `docs/_m2_verify.py`。
+- 新增 `LICENSE`(Apache-2.0)、`NOTICE`(vendored code + 6 個第三方模型 HF 來源，授權誠實寫「見來源」)、
+  `.gitignore`(本 repo 自足：models/、*.onnx、pycache、venv、outputs/、*.acstudio)。
+- README 改寫：拿掉全部 `../sibling` + `D:\opencv5` 前提，改成 §1 Install(venv+pip) → §2 Download(一鍵) →
+  §3 Run；§Layout 補 vendor/tools/models；末尾加 License 段。
+- 工作檔 [docs/m4-release-polish.rigor.md](docs/m4-release-polish.rigor.md)。
+
+**驗證**：README 三指令檔都存在且實跑 OK（download idempotent、import run headless OK）；
+grep README 無 sibling/../opencv5；.gitignore `check-ignore` 確認擋 models/pycache/outputs 且不誤傷源碼；
+`pytest studio/` 20 passed。
+
+**踩坑（自審抓到）**：License(h2) 原插在 Notes(h3) 前→移到最末；README 末尾 pre-existing 孤兒 ``` fence→修平衡；
+Notes 裡 "sibling models"→"underlying models"。
+
+**現況**：M1✅ M2✅ M3✅ M4✅。**repo 已達「陌生人 clone→pip→download→run 就能用」**。M4 尚未 commit。
+
+**下一步 = M5（可選）**：GitHub Actions 冒煙測試（pip install + pytest + import 冒煙；模型太大不在 CI 下載）。
+若不做 CI，release packaging 主線到 M4 即完成，可直接開 GitHub repo 發布。
+
+**環境**：Windows, Python 3.13.14；pip opencv-contrib-python 5.0.0.93；模型在 `<repo>/models/`（gitignored）。

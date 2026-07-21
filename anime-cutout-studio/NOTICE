@@ -1,0 +1,57 @@
+Anime Cutout Studio
+Copyright 2026 Anime Cutout Studio contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+================================================================================
+Bundled ("vendored") source code
+================================================================================
+
+The vendor/ directory contains helper packages authored by this project's
+authors, copied in so the studio runs as a single standalone repository:
+
+  vendor/instsam/     SAM2 instance separation + OpenCV 5 loader + anime matte
+  vendor/clipsegdet/  CLIPSeg text-prompted region detector + CLIP tokenizer
+  vendor/genderdet/   WD-tagger gender classifier
+  vendor/tools/       LaMa flat inpainting helper
+
+These are covered by this repository's Apache-2.0 license.
+
+================================================================================
+Third-party model weights (downloaded, NOT included in this repository)
+================================================================================
+
+tools/download_models.py fetches the following pre-trained models from public
+Hugging Face repositories at install time. Each model is distributed by its own
+uploader under its own license — consult the linked repository for the
+authoritative license terms before redistributing the weights themselves. The
+license of this repository's code does NOT relicense these third-party weights.
+
+  SAM2 (instance separation)
+    onnx-community/sam2-hiera-tiny
+    https://huggingface.co/onnx-community/sam2-hiera-tiny
+    (SAM 2 by Meta; see repository for license)
+
+  Anime person / face detection (YOLOv8)
+    deepghs/anime_person_detection
+    deepghs/anime_face_detection
+    https://huggingface.co/deepghs/anime_person_detection
+    https://huggingface.co/deepghs/anime_face_detection
+
+  Gender tagger (WD ViT tagger v3)
+    SmilingWolf/wd-vit-tagger-v3
+    https://huggingface.co/SmilingWolf/wd-vit-tagger-v3
+
+  Anime foreground matte (ISNet)
+    skytnt/anime-seg
+    https://huggingface.co/skytnt/anime-seg
+
+  CLIPSeg (text -> region)
+    Xenova/clipseg-rd64-refined
+    https://huggingface.co/Xenova/clipseg-rd64-refined
+    (CLIPSeg by Timo Lüddecke et al.; see repository for license)
+
+  LaMa (inpainting)
+    Carve/LaMa-ONNX
+    https://huggingface.co/Carve/LaMa-ONNX
+    (LaMa by Samsung Research; see repository for license)

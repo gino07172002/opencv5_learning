@@ -1,0 +1,29 @@
+# Model files (fetch with: python tools/download_models.py) — large, not in git
+models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+
+# Python caches / virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Generated output (saved cutouts / projects / images)
+outputs/
+*.acstudio
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.bak
+*.orig

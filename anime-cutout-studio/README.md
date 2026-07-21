@@ -5,17 +5,19 @@ male/female anime characters**. It lets you (1) cut each character out cleanly
 with a *human in the loop* where the automatic split is wrong, and (2) **inpaint**
 the parts of a character that were never drawn because a neighbour occluded them.
 
-It does **not** reimplement segmentation or inpainting — it wires together tools
-that already exist in this toolkit:
+It does **not** reimplement segmentation or inpainting — it wires together a set
+of pre-trained ONNX models, each run on CPU through onnxruntime or OpenCV's
+`cv2.dnn`. `tools/download_models.py` fetches them all (see [NOTICE](NOTICE) for
+sources and licenses):
 
-| Step | Reused from | Engine |
-|------|-------------|--------|
-| Instance separation (box + your points) | [`../anime-instance-sam`](../anime-instance-sam) (SAM2-hiera-tiny) | onnxruntime |
-| Foreground matte refinement | `../anime-seg-detect` (ISNet) | cv2.dnn |
-| Person / face detection (prompts) | `../anime-gender-detect` (YOLOv8) | cv2.dnn |
-| **Gender label per character** (male/female) | `../anime-gender-detect` (WD ViT tagger) | cv2.dnn |
-| **Natural-language "find" by prompt** | `../clipseg-detect` (CLIPSeg) | cv2.dnn |
-| Inpaint occluded regions | `../godot-character-demo/tools` (`run_lama_session`, LaMa) | onnxruntime |
+| Step | Model | Engine |
+|------|-------|--------|
+| Instance separation (box + your points) | SAM2-hiera-tiny | onnxruntime |
+| Foreground matte refinement | ISNet (anime-seg) | cv2.dnn |
+| Person / face detection (prompts) | YOLOv8 (anime person/face) | cv2.dnn |
+| **Gender label per character** (male/female) | WD ViT tagger | cv2.dnn |
+| **Natural-language "find" by prompt** | CLIPSeg | cv2.dnn |
+| Inpaint occluded regions | LaMa | onnxruntime |
 
 All CPU, no PyTorch at runtime.
 
@@ -33,29 +35,38 @@ tool makes the **correction one or two clicks**:
 The mask re-runs instantly after each click. Then **Inpaint mode** lets you paint
 over a hole (e.g. a hip hidden behind another body) and LaMa fills it.
 
-## 1. Requirements
+## 1. Install
+
+Python 3.10+ (tkinter ships with the standard Windows/macOS installers; on Linux
+install `python3-tk`). Then, from the repo root:
 
 ```bash
+python -m venv .venv
+# Windows:  .venv\Scripts\activate
+# Linux/mac: source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-- **OpenCV 5** local build (default `D:\opencv5`) — same as the sibling projects.
-- The sibling **models** must be present (downloaded once in their projects):
-  - `../anime-instance-sam/models/sam2_encoder.onnx` + `sam2_decoder.onnx`
-    (`cd ../anime-instance-sam && python tools/download_models.py`)
-  - `../anime-gender-detect/models/person_detect.onnx` + `face_detect.onnx`
-    (`cd ../anime-gender-detect && python tools/download_models.py`)
-  - `../anime-seg-detect/models/isnetis.onnx` (optional, for matte refinement)
-  - `../godot-character-demo/models/lama_fp32.onnx` (for inpaint)
-    (`cd ../godot-character-demo && python tools/download_lama_model.py`)
+This installs the pip OpenCV 5 wheel — no local OpenCV build needed. (If you
+already have a local OpenCV 5 build you'd rather use, set `INSTSAM_OPENCV_ROOT`
+to its root and it takes precedence.)
 
-## 2. Run
+## 2. Download the models (once, ~1.7 GB)
+
+```bash
+python tools/download_models.py
+```
+
+Fetches every model into `models/` from public Hugging Face repos. Already-present
+files are skipped, so it's safe to re-run.
+
+## 3. Run
 
 ```bash
 python run.py
 ```
 
-## 3. Workflow
+## 4. Workflow
 
 1. **Open…** an image, or **Open project** to resume a saved `.acstudio` edit.
 2. **Auto separate** — SAM2 finds each person, gives them a mask, and labels each
@@ -98,13 +109,17 @@ The whole subject is always fit into the frame (never cropped). Click **Open
 preview window ↗** for a separate, freely-resizable window — drag its corner to
 make the preview as large as you like; it re-fits the whole cutout on resize.
 
-## 4. Layout
+## 5. Layout
 
 ```
-run.py               Launch the GUI
+run.py                     Launch the GUI
+tools/download_models.py   Fetch all models into models/
 studio/
-  backend.py         Studio: lazy models, SAM2 separation, exclusive masks, LaMa
-  app.py             tkinter UI: canvas, character list, click/paint handlers
+  backend.py               Studio: lazy models, SAM2 separation, exclusive masks, LaMa
+  app.py                   tkinter UI: canvas, character list, click/paint handlers
+  _bootstrap.py            Wire up vendored packages + model paths
+vendor/                    Bundled helper packages (see NOTICE)
+models/                    Downloaded model files (git-ignored)
 ```
 
 ### Notes / limits (honest)
@@ -117,6 +132,10 @@ studio/
   a background thread so the UI stays responsive; the status bar shows progress.
 - **Inpaint is context-fill, not generation** — LaMa reconstructs plausible
   surrounding texture, best for small/medium occluded patches, not whole limbs.
-- Masks/inpaint quality inherit from the sibling models; this tool is the
+- Masks/inpaint quality inherit from the underlying models; this tool is the
   interactive glue, not a new model.
-```
+
+## License
+
+Apache-2.0 (see [LICENSE](LICENSE)). Downloaded model weights are third-party and
+carry their own licenses — see [NOTICE](NOTICE).
