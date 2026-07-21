@@ -112,3 +112,28 @@ Notes 裡 "sibling models"→"underlying models"。
 若不做 CI，release packaging 主線到 M4 即完成，可直接開 GitHub repo 發布。
 
 **環境**：Windows, Python 3.13.14；pip opencv-contrib-python 5.0.0.93；模型在 `<repo>/models/`（gitignored）。
+
+---
+
+## 2026-07-21 — M4 已 commit+push；M5 完成（CI 冒煙，全計畫收尾）
+
+**commit**：`fd6accd` (M4) 已 push origin/main。
+
+**M5 做到哪**：
+- 新增 `.github/workflows/ci.yml`（放 git **root** `D:/opencvTest/.github`，非 studio 子目錄）：
+  push/PR + `paths: anime-cutout-studio/**`；ubuntu-latest；`working-directory: anime-cutout-studio`；
+  steps = checkout → setup-python(3.12) → **apt libgl1+libglib2.0-0** → pip install → import 冒煙 → pytest。
+- 工作檔 [docs/m5-ci.rigor.md](docs/m5-ci.rigor.md)。
+
+**驗證**：YAML `safe_load` 解析 OK；本地隱藏 models 跑 workflow 的 run steps → import 冒煙 PASS + 20 passed
+（證明 CI 不需模型）；paths/working-directory 靜態檢查正確。
+
+**踩坑（自審抓到的真 finding）**：pip opencv-contrib-python(full) 在 headless Linux runner import cv2 會缺
+`libGL.so.1` 而炸；code 零 cv2 GUI 呼叫 → workflow 加 apt libgl1 修掉（不動 requirements.txt）。
+
+**誠實限制**：本機 Windows，GitHub Actions 真實綠燈只能 push 後在 GitHub 觀察；Linux/libGL 那段無法本地代跑。
+
+**現況**：**M1✅ M2✅ M3✅ M4✅ M5✅ — 全計畫完成。** repo 可 clone→pip→download→run，且有 CI 冒煙。
+M5 尚未 commit。push 後去 GitHub Actions 看首次 run 結果，若 libGL/其他環境問題再補（已預留備援思路在 rigor 檔）。
+
+**環境**：Windows, Python 3.13.14；pip opencv-contrib-python 5.0.0.93。
