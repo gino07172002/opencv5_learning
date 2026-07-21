@@ -1,5 +1,6 @@
 # CPU-only, no PyTorch at runtime.
 numpy
+huggingface_hub      # tools/download_models.py fetches the models
 onnxruntime          # SAM2 + LaMa ONNX inference
 opencv-contrib-python>=5.0  # cv2.dnn for SAM2/CLIPSeg/gender; contrib for extra modules
 Pillow               # tkinter image display (ImageTk) and LaMa I/O

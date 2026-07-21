@@ -55,3 +55,32 @@ headless auto_separate 找到 1 角色 gender=female；clipseg+lama engine 皆 T
 backend 模型路徑 + bootstrap env 改指本 repo `models/`（目前指原 monorepo）。驗收：刪 models/ → 跑腳本 → 完整 demo。
 
 **環境**：Windows, Python 3.13.14；pip opencv-contrib-python 5.0.0.93 確認可用。git 尚未 commit。
+
+---
+
+## 2026-07-21 — M1+M2 已 commit+push；M3 完成（模型一鍵下載 + 路徑指本 repo）
+
+**commit**：`f4b3bca` (M1+M2) 已 push 到 origin/main。
+
+**M3 做到哪**：
+- 新增 `tools/download_models.py`：11 項合併 JOBS 表（5 來源 HF public repo），下載到 `<repo>/models/`，
+  已存在 skip / `--force` 覆蓋 / huggingface_hub 缺則友善報錯。
+- `_bootstrap.py`：`MONOREPO_ROOT` → `MODELS_DIR = <repo>/models`，8 env 改指它。
+- `backend.py`：LAMA/GENDER/GENDER_TAGS 常數改用 MODELS_DIR；LaMa + 3 CLIPSeg not-found 訊息改成 `Run: python tools/download_models.py`。
+- `requirements.txt`：加 huggingface_hub。
+- 工作檔 [docs/m3-download-models.rigor.md](docs/m3-download-models.rigor.md)。
+
+**驗證證據**：下載全 11 檔 ~1.7GB exit 0；headless demo 讀 `<repo>/models` 跑出角色+gender+clipseg+lama；
+程式化驗證 11 個 model 路徑無一指向 sibling；刪 face_detect 重跑只補那一個；重入全 skip；`pytest studio/` 20 passed；
+`git check-ignore` 確認 models/ 被 `**/models/` 忽略不進版控。
+
+**踩坑**：自審抓到 `_bootstrap.py` 一行註解對齊多一格空白（無關格式改動）→ 還原。
+
+**現況**：M1✅ M2✅ M3✅。studio 現在**完全不依賴原 monorepo**（code+opencv+模型全部自足）。
+M3 改動尚未 commit。
+
+**下一步 = M4**：README 改寫成獨立版（clone→pip→download→run，拿掉 ../ 前提）；加 LICENSE（Apache-2.0）；
+本 repo 自己的 `.gitignore`（目前靠 monorepo 根 .gitignore，獨立 repo 後要有自己的）；requirements 定稿。
+注意：`docs/_m2_verify.py` 是 throwaway 要決定刪或 gitignore；README 別再提 sibling 專案為前提。
+
+**環境**：Windows, Python 3.13.14；HF 模型已下載在 `<repo>/models/`（1.7GB，gitignored）。

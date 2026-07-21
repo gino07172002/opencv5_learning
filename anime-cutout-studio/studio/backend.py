@@ -31,10 +31,10 @@ from instsam.detectors import YoloDetector, box_contains_center  # noqa: E402
 from instsam.sam import SamSegmenter            # noqa: E402
 from instsam.animeseg import AnimeForeground    # noqa: E402
 
-_MONOREPO = _bootstrap.MONOREPO_ROOT
-LAMA_MODEL = _MONOREPO / "godot-character-demo" / "models" / "lama_fp32.onnx"
-GENDER_MODEL = _MONOREPO / "anime-gender-detect" / "models" / "wd_tagger.onnx"
-GENDER_TAGS = _MONOREPO / "anime-gender-detect" / "models" / "wd_tags.csv"
+_MODELS = _bootstrap.MODELS_DIR
+LAMA_MODEL = _MODELS / "lama_fp32.onnx"
+GENDER_MODEL = _MODELS / "wd_tagger.onnx"
+GENDER_TAGS = _MODELS / "wd_tags.csv"
 
 
 @dataclass
@@ -377,7 +377,7 @@ class Studio:
             if not LAMA_MODEL.is_file():
                 raise FileNotFoundError(
                     f"LaMa model not found: {LAMA_MODEL}\n"
-                    "Get it via ../godot-character-demo/tools/download_lama_model.py"
+                    "Run: python tools/download_models.py"
                 )
             self._lama_sess = _create_session(LAMA_MODEL)
         return self._lama_sess
@@ -416,7 +416,7 @@ class Studio:
         text-cuts in one session working."""
         det = self.clipseg
         if det is None:
-            raise RuntimeError("CLIPSeg model not found in ../clipseg-detect/models.")
+            raise RuntimeError("CLIPSeg model not found. Run: python tools/download_models.py")
         try:
             return det.heatmap(self.image_bgr, prompt)
         except Exception:
@@ -998,7 +998,7 @@ class Studio:
 
         det = self.clipseg
         if det is None:
-            raise RuntimeError("CLIPSeg model not found in ../clipseg-detect/models.")
+            raise RuntimeError("CLIPSeg model not found. Run: python tools/download_models.py")
         self._ensure_encoded()
         clip = self._clip_mask_for(character, parent_part)
         forbid = self._other_character_mask(character)
@@ -1050,7 +1050,7 @@ class Studio:
         name (defaults to ``prompt``).  Sets ``self._last_peak`` for the caller."""
         det = self.clipseg
         if det is None:
-            raise RuntimeError("CLIPSeg model not found in ../clipseg-detect/models.")
+            raise RuntimeError("CLIPSeg model not found. Run: python tools/download_models.py")
         self._ensure_encoded()
         node_name = (name or prompt).strip() or prompt
         h, w = self.image_bgr.shape[:2]
