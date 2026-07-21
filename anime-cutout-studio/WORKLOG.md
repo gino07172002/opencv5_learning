@@ -1,0 +1,57 @@
+# WORKLOG — anime-cutout-studio 獨立發布
+
+計畫：[docs/plan-release-packaging.md](docs/plan-release-packaging.md)
+里程碑：M1 vendor 解耦 → M2 pip opencv → M3 模型一鍵下載 → M4 README/LICENSE(Apache-2.0) → M5 CI(選)
+
+---
+
+## 2026-07-21 — M1 完成（vendor code + 切斷 ../ code 依賴）
+
+**做到哪**：
+- 建 `vendor/{instsam,clipsegdet,genderdet,tools}`，複製 16 檔（15 源檔 byte-identical + tools/__init__.py 新增空檔）。
+- 新增 `studio/_bootstrap.py`：把 `vendor/` 加 sys.path；用 `setdefault` 把 vendored config 的模型路徑
+  env（INSTSAM_*、CLIPSEG_*）指回原 monorepo models/（M1 不切模型，M3 才切）。
+- `backend.py`：移除 `../` sys.path 註冊段 → 改 `from . import _bootstrap`；模型常數改用 `MONOREPO_ROOT`；
+  移除孤兒 `import sys`。import 語句 `from instsam.x` 等一字未動。
+- `spinetree_export.py`：加 `from . import _bootstrap` 讓它獨立可 import。
+- 走完 rigorous-change 六 phase，工作檔 [docs/m1-vendor.rigor.md](docs/m1-vendor.rigor.md)。
+
+**驗證證據**：改名 3 個 sibling code 目錄 + lama 檔（models 保留）後 → `import studio.backend` 成功走 vendor；
+headless `auto_separate` 找到 1 角色 gender=female、clipseg/lama engine 皆 loaded；`pytest studio/` 20 passed。已還原 HIDDEN。
+
+**踩坑 / 學到**：
+- plan 的 spike 漏掉第 4 個 code 依賴 `genderdet`（backend.py:397 lazy import）。已補進 vendor。
+- vendored `config.py` 用 `__file__` 相對算 `MODELS_DIR`，複製後會指向不存在的 `vendor/models`。
+  靠 bootstrap 設 env（config 內建 `_env_or` 出口）解回原位，**未改 vendored code**（保 byte-identical）。
+
+**下一步 = M2**：requirements 加 `opencv-contrib-python`，在清掉 `D:\opencv5` 與 OpenCV env 的新 venv
+跑完整 demo，驗 cv_loader 第 4 順位 pip cv2 能撐 SAM2/CLIPSeg/LaMa 三條 dnn/onnx 路徑。
+
+**環境**：Windows；Python 有 pip cv2？未確認（M2 要查）。目前跑的是 `D:\opencv5` 自編版。
+git 尚未 commit（等使用者指示）。
+
+---
+
+## 2026-07-21 — M2 完成（pip OpenCV 驗證，切斷 D:\opencv5 依賴）
+
+**做到哪**：
+- requirements.txt 加 `opencv-contrib-python>=5.0` + 更新 OpenCV 註解（唯一 shipped 改動）。
+- 建隔離 venv 實測：pip 有 opencv-contrib-python **5.0.0.93**（與自編同 5.0.0，API 相容）。
+- 工作檔 [docs/m2-pip-opencv.rigor.md](docs/m2-pip-opencv.rigor.md)。
+
+**驗證證據**（隔離 venv，patch 掉 D:\opencv5）：cv2 載自 venv pip site-packages（非 D:\opencv5）；
+headless auto_separate 找到 1 角色 gender=female；clipseg+lama engine 皆 True；`pytest studio/` 20 passed。
+→ **使用者不必自編 OpenCV**，最後一個致命風險解除。
+
+**踩坑 / 學到**：
+- cv_loader 第 3 順位 hardcode 檢查 `D:\opencv5` 是否**存在於檔案系統**（與 env 無關），
+  只要那資料夾在就永遠遮蔽 pip。驗證得 patch `_DEFAULT_OPENCV_ROOT`（不刪 D:\opencv5、不改 vendor）。
+- patch 第一版錯：`exec_module` 重跑 body 蓋掉 patch → 改成 read source→字串替換→exec 才對。
+- vendor 只用 `cv2.dnn`，無 contrib-only 模組 → 未來可縮成 plain opencv-python（需重驗）；本輪保留已驗證的 contrib。
+
+**清理**：throwaway `.venv_m2test/`（297M）已刪；`docs/_m2_verify.py` 保留當證據，**M4 需 gitignore/刪，不可 ship**。
+
+**下一步 = M3**：寫 `tools/download_models.py`（合併 5 來源 HF JOBS 表）拉模型到本 repo `models/`；
+backend 模型路徑 + bootstrap env 改指本 repo `models/`（目前指原 monorepo）。驗收：刪 models/ → 跑腳本 → 完整 demo。
+
+**環境**：Windows, Python 3.13.14；pip opencv-contrib-python 5.0.0.93 確認可用。git 尚未 commit。

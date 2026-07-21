@@ -15,7 +15,6 @@ load lazily on first use so the GUI starts instantly.
 from __future__ import annotations
 
 import json
-import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -23,16 +22,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
 
-# --- locate sibling projects -------------------------------------------------
-_HERE = Path(__file__).resolve()
-_ROOT = _HERE.parents[2]                      # d:\opencvTest
-_INSTSAM = _ROOT / "anime-instance-sam"
-_GODOT = _ROOT / "godot-character-demo"
-_GENDER = _ROOT / "anime-gender-detect"
-_CLIPSEG = _ROOT / "clipseg-detect"
-for p in (_INSTSAM, _GODOT, _GENDER, _CLIPSEG):
-    if str(p) not in sys.path:
-        sys.path.insert(0, str(p))
+# --- vendored sibling packages -----------------------------------------------
+from . import _bootstrap                        # puts vendor/ on sys.path, sets model env
 
 from instsam import config as sam_config       # noqa: E402
 from instsam.cv_loader import cv2               # noqa: E402  (the OpenCV 5 build)
@@ -40,9 +31,10 @@ from instsam.detectors import YoloDetector, box_contains_center  # noqa: E402
 from instsam.sam import SamSegmenter            # noqa: E402
 from instsam.animeseg import AnimeForeground    # noqa: E402
 
-LAMA_MODEL = _GODOT / "models" / "lama_fp32.onnx"
-GENDER_MODEL = _GENDER / "models" / "wd_tagger.onnx"
-GENDER_TAGS = _GENDER / "models" / "wd_tags.csv"
+_MONOREPO = _bootstrap.MONOREPO_ROOT
+LAMA_MODEL = _MONOREPO / "godot-character-demo" / "models" / "lama_fp32.onnx"
+GENDER_MODEL = _MONOREPO / "anime-gender-detect" / "models" / "wd_tagger.onnx"
+GENDER_TAGS = _MONOREPO / "anime-gender-detect" / "models" / "wd_tags.csv"
 
 
 @dataclass

@@ -20,6 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import _bootstrap  # noqa: F401  (puts vendor/ on sys.path)
 from instsam.cv_loader import cv2                    # the OpenCV 5 build
 from .backend import Character, Part
 
