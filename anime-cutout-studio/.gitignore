@@ -19,6 +19,12 @@ env/
 outputs/
 *.acstudio
 
+# Keep the sample image and the manual screenshots tracked (a parent .gitignore
+# in the monorepo blanket-ignores *.png/*.jpg; these are documentation assets).
+!dryad.jpg
+!docs/manual/
+!docs/manual/*.png
+
 # OS / editor noise
 .DS_Store
 Thumbs.db

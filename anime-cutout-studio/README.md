@@ -68,6 +68,9 @@ python run.py
 
 ## 4. Workflow
 
+For an illustrated, step-by-step walkthrough with screenshots, see
+[docs/MANUAL.md](docs/MANUAL.md).
+
 1. **Open…** an image, or **Open project** to resume a saved `.acstudio` edit.
 2. **Auto separate** — SAM2 finds each person, gives them a mask, and labels each
    **male/female** (WD tagger). The list shows `#1 M / #3 F …` and the overlay is
