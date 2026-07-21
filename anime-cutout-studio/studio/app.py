@@ -84,6 +84,7 @@ class App:
         self.zoom_var = None        # tk.DoubleVar for the slider (built later)
         self.nav_canvas = None      # navigator minimap canvas
         self.nav_img = None         # PhotoImage for the minimap
+        self.nav_window = None      # canvas window item hosting the navigator
         self._nav_drag = False
         self.sel: Character | None = None
         self.hole = None            # bool mask (image space) for inpaint
@@ -108,36 +109,44 @@ class App:
     def _build_ui(self):
         bar = ttk.Frame(self.root, padding=6)
         bar.pack(side=tk.TOP, fill=tk.X)
-        ttk.Button(bar, text="Open…", command=self.open_image).pack(side=tk.LEFT)
-        ttk.Button(bar, text="Open project", command=self.open_project).pack(side=tk.LEFT, padx=4)
-        ttk.Button(bar, text="Save project", command=self.save_project).pack(side=tk.LEFT)
-        ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
-        ttk.Button(bar, text="Auto separate", command=self.auto_separate).pack(side=tk.LEFT, padx=4)
-        ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
-        ttk.Radiobutton(bar, text="Cut", variable=self.mode, value="cut",
+        # Two compact rows keep every command visible on 1280px-wide displays.
+        # The old single row overflowed past the right edge, which also made
+        # complete-window documentation screenshots impossible at that size.
+        primary = ttk.Frame(bar)
+        primary.pack(side=tk.TOP, fill=tk.X)
+        tools = ttk.Frame(bar)
+        tools.pack(side=tk.TOP, fill=tk.X, pady=(4, 0))
+
+        ttk.Button(primary, text="Open…", command=self.open_image).pack(side=tk.LEFT)
+        ttk.Button(primary, text="Open project", command=self.open_project).pack(side=tk.LEFT, padx=4)
+        ttk.Button(primary, text="Save project", command=self.save_project).pack(side=tk.LEFT)
+        ttk.Separator(primary, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
+        ttk.Button(primary, text="Auto separate", command=self.auto_separate).pack(side=tk.LEFT, padx=4)
+        ttk.Separator(primary, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
+        ttk.Radiobutton(primary, text="Cut", variable=self.mode, value="cut",
                         command=self.on_mode_change).pack(side=tk.LEFT)
-        ttk.Radiobutton(bar, text="Inpaint", variable=self.mode, value="inpaint",
+        ttk.Radiobutton(primary, text="Inpaint", variable=self.mode, value="inpaint",
                         command=self.on_mode_change).pack(side=tk.LEFT)
-        ttk.Radiobutton(bar, text="Brush", variable=self.mode, value="brush",
+        ttk.Radiobutton(primary, text="Brush", variable=self.mode, value="brush",
                         command=self.on_mode_change).pack(side=tk.LEFT)
-        ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
-        ttk.Button(bar, text="Inpaint fill", command=self.do_inpaint).pack(side=tk.LEFT)
-        ttk.Button(bar, text="Clear paint", command=self.clear_hole).pack(side=tk.LEFT, padx=4)
-        ttk.Label(bar, text="Brush").pack(side=tk.LEFT, padx=(8, 0))
-        ttk.Scale(bar, from_=6, to=80, variable=self.brush, length=90).pack(side=tk.LEFT)
+        ttk.Separator(primary, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
+        ttk.Button(primary, text="Preview ↗",
+                   command=self.open_preview_window).pack(side=tk.LEFT)
+
+        ttk.Button(tools, text="Inpaint fill", command=self.do_inpaint).pack(side=tk.LEFT)
+        ttk.Button(tools, text="Clear paint", command=self.clear_hole).pack(side=tk.LEFT, padx=4)
+        ttk.Label(tools, text="Brush").pack(side=tk.LEFT, padx=(8, 0))
+        ttk.Scale(tools, from_=6, to=80, variable=self.brush, length=90).pack(side=tk.LEFT)
         # Selected-part highlight color (display only). A small swatch button that
         # opens a color picker.
-        self.hl_swatch = tk.Button(bar, text="Highlight", width=8, relief=tk.RAISED,
+        self.hl_swatch = tk.Button(tools, text="Highlight", width=8, relief=tk.RAISED,
                                    command=self.pick_highlight_color)
         self.hl_swatch.pack(side=tk.LEFT, padx=(8, 0))
         self._apply_swatch_color()
-        ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
-        ttk.Button(bar, text="Save cutout", command=self.save_cutout).pack(side=tk.LEFT)
-        ttk.Button(bar, text="Save image", command=self.save_image).pack(side=tk.LEFT, padx=4)
-        ttk.Button(bar, text="Save PSD", command=self.save_psd).pack(side=tk.LEFT)
-        ttk.Separator(bar, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
-        ttk.Button(bar, text="Preview ↗",
-                   command=self.open_preview_window).pack(side=tk.LEFT)
+        ttk.Separator(tools, orient=tk.VERTICAL).pack(side=tk.LEFT, fill=tk.Y, padx=8)
+        ttk.Button(tools, text="Save cutout", command=self.save_cutout).pack(side=tk.LEFT)
+        ttk.Button(tools, text="Save image", command=self.save_image).pack(side=tk.LEFT, padx=4)
+        ttk.Button(tools, text="Save PSD", command=self.save_psd).pack(side=tk.LEFT)
 
         body = ttk.Frame(self.root)
         body.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
@@ -150,6 +159,7 @@ class App:
         side_wrap.pack(side=tk.LEFT, fill=tk.Y)
         side_canvas = tk.Canvas(side_wrap, width=270, highlightthickness=0,
                                 borderwidth=0)
+        self.side_canvas = side_canvas
         side_scroll = ttk.Scrollbar(side_wrap, orient=tk.VERTICAL,
                                     command=side_canvas.yview)
         side_canvas.configure(yscrollcommand=side_scroll.set)
@@ -276,7 +286,9 @@ class App:
 
         self.status = ttk.Label(self.root, text="Open an image to begin.", anchor=tk.W,
                                 relief=tk.SUNKEN, padding=4)
-        self.status.pack(side=tk.BOTTOM, fill=tk.X)
+        # Insert it before the expanding body in pack order so it always owns a
+        # visible bottom strip, even on short displays.
+        self.status.pack(side=tk.BOTTOM, fill=tk.X, before=body)
 
         self._rebuild_ws_bar()
         self.on_mode_change()
@@ -1333,13 +1345,17 @@ class App:
         self.nav_canvas.bind("<B1-Motion>", self._on_nav_click)
         self.nav_canvas.bind("<ButtonRelease-1>", lambda _e: setattr(self, "_nav_drag", False))
         self.nav_panel = panel
+        self.nav_window = self.canvas.create_window(
+            0, 0, anchor=tk.NE, window=self.nav_panel, tags=("nav_overlay",)
+        )
         self._place_nav_overlay()
 
     def _place_nav_overlay(self):
+        if self.nav_window is None:
+            return
         cw = max(self.canvas.winfo_width(), 10)
-        self.canvas.create_window(cw - 8, 8, anchor=tk.NE, window=self.nav_panel,
-                                  tags=("nav_overlay",))
-        self.canvas.tag_raise("nav_overlay")
+        self.canvas.coords(self.nav_window, cw - 8, 8)
+        self.canvas.tag_raise(self.nav_window)
 
     def _nav_dims(self):
         """Minimap draw rect: full image fit inside the nav canvas, letterboxed."""
@@ -1445,6 +1461,7 @@ class App:
         self.canvas.create_image(ox, oy, anchor=tk.NW,
                                  image=self.disp_img, tags=("main_image",))
         self._place_embedded_preview()
+        self._place_nav_overlay()
         self._update_nav()
         self._sync_zoom_slider()
 

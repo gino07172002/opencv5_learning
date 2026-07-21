@@ -9,8 +9,8 @@ methods that share a **Target** and a **Name**:
 * **+ Box**        — draw a box on the canvas; the cut is named after *Name*.
 * **Auto set**     — batch-cut the built-in default part list (ignores Name/Text).
 
-plus **New character** (carve a whole new character by text — the only action
-that adds a top-level character rather than a part).
+plus **New character by text** (search the whole image and carve a top-level
+character/object — the only text action that does not require a selected target).
 
 Target = the selected character, narrowed to a selected tree node if one is
 picked; new cuts nest under that node, else under the character (root level).
@@ -81,6 +81,13 @@ class CutPanel:
         self.box_btn.pack(side=tk.LEFT, padx=4)
         ttk.Button(btns, text="Auto set", command=self.auto_set).pack(side=tk.LEFT)
 
+        # Whole-image CLIPSeg route.  This is deliberately separate from
+        # "Cut by text": it ignores Target/Layer name and adds a top-level item
+        # to Characters, named after the Text cue.  It also works when the
+        # Characters list is empty.
+        ttk.Button(f, text="New character from text",
+                   command=self.new_character_by_text).pack(fill=tk.X, pady=(4, 0))
+
         # progress (indeterminate) + last few log lines, hidden until a cut runs
         self.progress = ttk.Progressbar(f, mode="indeterminate")
         self.log = ttk.Label(f, text="", justify=tk.LEFT, wraplength=190,
@@ -101,8 +108,10 @@ class CutPanel:
         ttk.Label(f, wraplength=200, foreground="#777", font=("", 8),
                   text="Layer name = the part's tree/PSD label · Text = what to "
                        "search for. Select a tree node to nest the next cut under "
-                       "it; else it goes under the character. L/R-click refines "
-                       "the selected node (or character).").pack(anchor=tk.W, pady=4)
+                       "it; else it goes under the character. New character by "
+                       "text searches the whole image and uses Text as its name. "
+                       "L/R-click refines the selected node (or character)."
+                  ).pack(anchor=tk.W, pady=4)
 
     # ---------------------------------------------------------- visibility
     def show(self):
@@ -221,6 +230,24 @@ class CutPanel:
             lambda err: self._finish_progress(f'Could not cut "{text}": {err}'),
         )
 
+    def new_character_by_text(self):
+        """Use whole-image CLIPSeg + SAM2 to add a top-level Character/object."""
+        if not self._guard():
+            return
+        text = self.text_var.get().strip()
+        if not text:
+            self.app.set_status('Type a whole-image search cue in "Text", '
+                                'e.g. "a sword".')
+            return
+        self.app.set_status(f'Searching the whole image for "{text}"…')
+        self._start_progress(f'new character ⟵ "{text}" (whole image)')
+        self.app._run_bg(
+            lambda: self.app.st.cut_by_prompt(text, progress=self._queue_log),
+            lambda ch: self._after_new_character(ch, text),
+            lambda err: self._finish_progress(
+                f'Could not create character from "{text}": {err}'),
+        )
+
     def auto_set(self):
         if not self._guard():
             return
@@ -273,6 +300,18 @@ class CutPanel:
         self._finish_progress(f'Cut "{part.name}".')
         self.app.set_status(f'Cut "{part.name}". Click to refine, or select it and '
                             'cut again to split it further.')
+        self.app.refresh()
+
+    def _after_new_character(self, ch, text: str):
+        # The prompt is the most useful initial Subject; users can rename it in
+        # the Characters header without conflating it with a part's Layer name.
+        ch.name = text
+        self.sel_part = None
+        self.app._fill_list(self.app.st.characters)
+        self.app.select_character(ch)
+        self._finish_progress(f'Created character/object "{text}".')
+        self.app.set_status(f'Created "{text}" from the whole image. Left/right-'
+                            'click to refine it, or edit Subject to rename it.')
         self.app.refresh()
 
     def _after_auto(self, made):

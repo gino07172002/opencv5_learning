@@ -150,6 +150,7 @@ class PromptCutProgressTests(unittest.TestCase):
         ch = studio.cut_by_prompt("a sword", progress=events.append)
 
         self.assertIs(ch, studio.characters[0])
+        self.assertEqual(ch.source, "clipseg")
         self.assertEqual(studio.added_box, (2, 2, 6, 6))
         self.assertIn('Loading CLIPSeg for "a sword"...', events)
         self.assertIn('Searching image for "a sword"...', events)

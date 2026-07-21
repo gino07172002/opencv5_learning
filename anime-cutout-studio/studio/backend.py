@@ -720,8 +720,12 @@ class Studio:
         py, px = np.unravel_index(int(hm.argmax()), hm.shape)   # peak point
         # use_matte=False: arbitrary objects aren't necessarily anime foreground.
         report("Cutting the new object with SAM2...")
-        return self.add_character_from_box(box, point=(int(px), int(py)),
-                                           use_matte=False)
+        ch = self.add_character_from_box(box, point=(int(px), int(py)),
+                                         use_matte=False)
+        # Keep the creation route in the project metadata.  The same helper is
+        # also used by manually boxed objects, whose source remains "manual".
+        ch.source = "clipseg"
+        return ch
 
     # --- (re)segment a single character with its current points -------------
     def _effective_box(self, ch: Character):

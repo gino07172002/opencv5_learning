@@ -68,8 +68,9 @@ python run.py
 
 ## 4. Workflow
 
-For an illustrated, step-by-step walkthrough with screenshots, see
-[docs/MANUAL.md](docs/MANUAL.md).
+For illustrated, step-by-step walkthroughs with screenshots, see the
+[Traditional Chinese manual](docs/MANUAL.md) or the
+[English manual](docs/MANUAL_EN.md).
 
 1. **Open…** an image, or **Open project** to resume a saved `.acstudio` edit.
 2. **Auto separate** — SAM2 finds each person, gives them a mask, and labels each

@@ -23,7 +23,7 @@ outputs/
 # in the monorepo blanket-ignores *.png/*.jpg; these are documentation assets).
 !dryad.jpg
 !docs/manual/
-!docs/manual/*.png
+!docs/manual/*.jpg
 
 # OS / editor noise
 .DS_Store
