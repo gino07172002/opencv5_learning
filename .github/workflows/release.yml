@@ -1,0 +1,59 @@
+name: anime-cutout-studio release
+
+# Manual trigger only. Actions tab -> "anime-cutout-studio release" -> Run workflow,
+# enter a version like v0.1.0. Downloads the models, builds the full + standard
+# zips, and publishes them to a GitHub Release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag (e.g. v0.1.0)"
+        required: true
+
+permissions:
+  contents: write        # needed to create the release and upload assets
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: anime-cutout-studio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install OpenCV runtime libraries
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download models
+        run: python tools/download_models.py
+
+      - name: Build release zips
+        env:
+          VERSION: ${{ inputs.version }}
+        run: python tools/make_release.py --version "$VERSION"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "anime-cutout-studio-$VERSION" \
+            "dist/anime-cutout-studio-$VERSION-full.zip" \
+            "dist/anime-cutout-studio-$VERSION-standard.zip" \
+            --title "Anime Cutout Studio $VERSION" \
+            --notes "Standalone build of anime-cutout-studio.
+
+          - **full** — all models (~1.3 GB zip), every feature.
+          - **standard** — no CLIPSeg (~0.9 GB zip); drops the text-find / text-cut
+            features, keeps auto-separate, gender, matte, inpaint.
+
+          Unzip, then: \`pip install -r requirements.txt\` and \`python run.py\`.
+          See docs/MANUAL.md inside the zip."

@@ -19,6 +19,9 @@ env/
 outputs/
 *.acstudio
 
+# Release zips built by tools/make_release.py
+dist/
+
 # Keep the sample image and the manual screenshots tracked (a parent .gitignore
 # in the monorepo blanket-ignores *.png/*.jpg; these are documentation assets).
 !dryad.jpg
